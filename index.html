@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -184,7 +184,7 @@ button { font: inherit; color: inherit }
 .ladder .rank-sub { position: relative; display: block; font-size: .8rem; color: var(--fg-3); margin-top: 1px }
 
 /* ---------- Test ---------- */
-.testbar { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 10px); z-index: 6; padding: 10px 10px 10px 12px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+.testbar { position: relative; z-index: 6; padding: 10px 10px 10px 12px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
   border: 1px solid var(--line); border-radius: 18px; background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur) }
 .timer-wrap { position: relative; display: flex; align-items: center; gap: 10px }
 .ring { width: 46px; height: 46px; transform: rotate(-90deg); flex: none }
@@ -201,17 +201,17 @@ button { font: inherit; color: inherit }
 .progress .fill { height: 100%; background: var(--grad); border-radius: 99px; transition: width .4s cubic-bezier(.2,.7,.2,1); box-shadow: 0 0 16px rgba(124, 92, 255, .6) }
 .progress small { color: var(--fg-2); font-size: .8rem; display: flex; justify-content: space-between; gap: 8px }
 .testgrid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start }
-.qcard { display: grid; gap: 22px; padding: clamp(22px, 4vw, 40px) }
+.qcard { display: grid; gap: 18px; padding: clamp(20px, 3vw, 30px) }
 .qcard.enter { animation: qin .35s cubic-bezier(.2, .7, .2, 1) both }
 @keyframes qin { from { opacity: 0; transform: translateX(18px) } }
-.qnum { font-family: var(--font-display); font-weight: 800; font-size: 3rem; line-height: .9; letter-spacing: -.04em }
+.qnum { font-family: var(--font-display); font-weight: 800; font-size: 2.25rem; line-height: .9; letter-spacing: -.04em }
 .qnum small { font-size: .38em; color: var(--fg-3); font-weight: 500; letter-spacing: 0 }
 .qhead { display: flex; gap: 18px; align-items: end; justify-content: space-between; flex-wrap: wrap }
 .qmeta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
 .chip { font-size: .76rem; padding: 4px 10px; border-radius: 999px; background: var(--sunk); color: var(--fg-2); font-weight: 500; display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line) }
 .chip.accent { background: var(--accent-soft); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 30%, transparent) }
 .chip.purple { background: var(--purple-soft); color: var(--purple) }
-.qtext { font-family: var(--font-display); font-size: clamp(1.15rem, 2vw, 1.42rem); line-height: 1.45; font-weight: 600; max-width: 62ch; white-space: pre-line; letter-spacing: -0.01em; outline: none }
+.qtext { font-family: var(--font-display); font-size: clamp(1.04rem, 1.5vw, 1.22rem); line-height: 1.45; font-weight: 600; max-width: 62ch; white-space: pre-line; letter-spacing: -0.01em; outline: none }
 .qhint { font-size: .78rem; color: var(--fg-3); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .08em; margin-bottom: -8px }
 .opts { display: grid; gap: 10px }
 .opt { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; text-align: left; padding: 16px 18px; border-radius: 16px;
@@ -231,7 +231,7 @@ button { font: inherit; color: inherit }
 .flag-on { border-color: var(--warn) !important; color: var(--warn); background: var(--warn-soft) !important }
 .kbd { font-size: .76rem; color: var(--fg-3) }
 .kbd kbd { font-family: var(--font-mono); border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 6px; padding: 1px 6px; background: var(--surface); color: var(--fg-2) }
-.map { display: grid; gap: 16px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 96px); padding: 20px }
+.map { display: grid; gap: 16px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); padding: 20px }
 .map-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px }
 .cell { aspect-ratio: 1; max-width: 100%; border-radius: 7px; border: 1px solid var(--line); background: var(--sunk); font-family: var(--font-mono); font-size: .62rem;
   display: grid; place-items: center; cursor: pointer; position: relative; color: var(--fg-3); padding: 0; transition: transform .12s }
@@ -435,7 +435,7 @@ select option { background: var(--surface-solid); color: var(--fg) }
   .start-inline .btn { width: 100% }
   .testbar { gap: 10px }
   .testbar .btn { min-height: 40px; padding: 0 12px; font-size: .85rem }
-  .qnum { font-size: 2.3rem }
+  .qnum { font-size: 1.9rem }
   .fact { padding: 18px }
 }
 
@@ -485,7 +485,7 @@ select option { background: var(--surface-solid); color: var(--fg) }
 (() => {
 'use strict';
 const STORE_KEY = 'aica.state.v1';
-const THEME_KEY = 'aica.theme';
+const THEME_KEY = 'aica.theme.v2';
 const DURATION_MS = 60 * 60 * 1000;
 const WARN_AT = [15, 5, 1];
 const CERT_DISCLAIMER = 'Сертификат подтверждает прохождение диагностического теста и не является официальной профессиональной сертификацией.';
@@ -563,11 +563,11 @@ function save() {
 }
 function clearState() { S = null; try { localStorage.removeItem(STORE_KEY); } catch { storageOk = false; } }
 
-/* ---------- theme (dark by default) ---------- */
+/* ---------- theme (light by default) ---------- */
 function applyTheme(t) {
-  document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+  document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
 }
-function getTheme() { try { return localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark'; } catch { return 'dark'; } }
+function getTheme() { try { return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light'; } catch { return 'light'; } }
 function cycleTheme() {
   const next = getTheme() === 'dark' ? 'light' : 'dark';
   try { localStorage.setItem(THEME_KEY, next); } catch {}
