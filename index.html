@@ -1,0 +1,1595 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Диагностический и образовательный тест на знание современного ИИ: 100 вопросов, 6 направлений, 5 уровней сложности, персональный план развития и сертификат.">
+<title>AI Competency Assessment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --sunk: #eef0f4; --line: #dde1e8; --line-strong: #c3c9d4;
+  --fg: #151a23; --fg-2: #4a5263; --fg-3: #6e7687;
+  --accent: #2753c9; --accent-ink: #ffffff; --accent-soft: #e6ecfb;
+  --good: #1d7a46; --good-soft: #e3f3e9; --bad: #b42d2d; --bad-soft: #f8e5e5; --warn: #95620a; --warn-soft: #fbf0db;
+  --purple: #6338c4; --purple-soft: #f0eafe;
+  --font-display: "Onest", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --r: 10px; --r-sm: 6px;
+  --shadow: 0 1px 2px rgba(20, 28, 45, .06), 0 4px 16px rgba(20, 28, 45, .05);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1218; --surface: #171b23; --sunk: #1e232d; --line: #2a303c; --line-strong: #3a4250;
+  --fg: #e9ecf2; --fg-2: #b1b8c6; --fg-3: #8a92a2;
+  --accent: #7ea0ff; --accent-ink: #0d1324; --accent-soft: #1f2a46;
+  --good: #5cc98a; --good-soft: #15291e; --bad: #f08080; --bad-soft: #321a1c; --warn: #e3b04b; --warn-soft: #2f2613;
+  --purple: #b392ff; --purple-soft: #241c3d;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 16px rgba(0,0,0,.25); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1218; --surface: #171b23; --sunk: #1e232d; --line: #2a303c; --line-strong: #3a4250;
+  --fg: #e9ecf2; --fg-2: #b1b8c6; --fg-3: #8a92a2;
+  --accent: #7ea0ff; --accent-ink: #0d1324; --accent-soft: #1f2a46;
+  --good: #5cc98a; --good-soft: #15291e; --bad: #f08080; --bad-soft: #321a1c; --warn: #e3b04b; --warn-soft: #2f2613;
+  --purple: #b392ff; --purple-soft: #241c3d;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 16px rgba(0,0,0,.25); color-scheme: dark }
+
+* { box-sizing: border-box }
+html { color-scheme: light }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px) }
+body { margin: 0 }
+img, canvas { max-width: 100% }
+[hidden] { display: none !important }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg) }
+h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: -0.01em }
+h1 { font-size: clamp(1.9rem, 4.6vw, 3rem); line-height: 1.1; font-weight: 700 }
+h2 { font-size: 1.38rem; font-weight: 600 }
+h3 { font-size: 1.05rem; font-weight: 600 }
+h4 { font-size: .95rem; font-weight: 600 }
+p { margin: 0 }
+a { color: var(--accent) }
+button { font: inherit; color: inherit }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 24px 72px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px }
+.eyebrow { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-3); font-weight: 600 }
+.muted { color: var(--fg-2) }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 18px;
+  border-radius: var(--r-sm); border: 1px solid var(--line-strong); background: var(--surface); cursor: pointer; font-weight: 500; text-decoration: none }
+.btn:hover { border-color: var(--fg-3) }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600 }
+.btn.primary:hover { filter: brightness(1.06) }
+.btn.ghost { background: transparent; border-color: transparent }
+.btn.ghost:hover { background: var(--sunk) }
+.btn.sm { min-height: 34px; padding: 0 12px; font-size: .85rem }
+.btn:disabled { opacity: .45; cursor: not-allowed }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap }
+.brand { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px }
+.brand-mark { width: 24px; height: 24px; border-radius: 6px; background: var(--accent); display: grid; place-items: center; color: var(--accent-ink); font-size: 11px; font-family: var(--font-mono) }
+.theme-btn { min-height: 34px; padding: 0 12px; font-size: .85rem }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; min-width: 0 }
+.note { border-radius: var(--r-sm); padding: 10px 14px; background: var(--warn-soft); color: var(--fg); border: 1px solid var(--line); font-size: .9rem }
+.field { min-height: 42px; border-radius: var(--r-sm); border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg); padding: 0 12px; font: inherit; width: 100% }
+
+/* Home */
+.hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 36px; align-items: start; padding-top: 12px }
+.hero-lead { display: grid; gap: 18px }
+.hero-lead p.lead { font-size: 1.08rem; color: var(--fg-2); max-width: 60ch }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden }
+.fact { background: var(--surface); padding: 16px 18px; display: grid; gap: 2px }
+.fact b { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums }
+.fact span { color: var(--fg-2); font-size: .88rem }
+.start { display: grid; gap: 12px }
+.start label { font-weight: 600; font-size: .92rem }
+.start .row { display: flex; gap: 10px; flex-wrap: wrap }
+.areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px }
+.area-card { border: 1px solid var(--line); border-radius: var(--r); padding: 16px; background: var(--surface); display: grid; gap: 6px; align-content: start }
+.area-card .n { font-family: var(--font-mono); font-size: .8rem; color: var(--fg-3) }
+.area-card p { color: var(--fg-2); font-size: .9rem }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px }
+.list { margin: 0; padding-left: 1.15em; display: grid; gap: 6px; color: var(--fg-2) }
+.ladder { display: grid; gap: 0; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--surface) }
+.ladder div { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 10px 16px; border-top: 1px solid var(--line); align-items: baseline }
+.ladder div:first-child { border-top: 0 }
+.ladder .mono { color: var(--fg-3); font-size: .84rem }
+.ladder .rank-sub { display: block; font-size: .82rem; color: var(--fg-3); margin-top: 2px }
+
+/* Test */
+.testbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding-block: 10px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap }
+.timer { font-family: var(--font-mono); font-size: 1.15rem; padding: 4px 10px; border-radius: var(--r-sm); background: var(--sunk); font-variant-numeric: tabular-nums }
+.timer.low { background: var(--warn-soft); color: var(--warn) }
+.timer.crit { background: var(--bad-soft); color: var(--bad) }
+.progress { flex: 1 1 200px; min-width: 0; display: grid; gap: 4px }
+.progress .track { height: 6px; background: var(--sunk); border-radius: 3px; overflow: hidden }
+.progress .fill { height: 100%; background: var(--accent); border-radius: 3px; transition: width .2s }
+.progress small { color: var(--fg-2); font-size: .8rem }
+.testgrid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start }
+.qcard { display: grid; gap: 18px }
+.qmeta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.chip { font-size: .78rem; padding: 3px 9px; border-radius: 999px; background: var(--sunk); color: var(--fg-2); font-weight: 500; display: inline-flex; align-items: center; gap: 4px }
+.chip.accent { background: var(--accent-soft); color: var(--accent) }
+.chip.purple { background: var(--purple-soft); color: var(--purple) }
+.qtext { font-size: 1.12rem; line-height: 1.55; font-weight: 500; max-width: 70ch; white-space: pre-line }
+.qhint { font-size: .85rem; color: var(--fg-3); font-weight: 600 }
+.opts { display: grid; gap: 10px }
+.opt { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; text-align: left; padding: 14px 16px; border-radius: var(--r-sm);
+  border: 1px solid var(--line-strong); background: var(--surface); cursor: pointer; align-items: start; transition: border-color .12s, background .12s }
+.opt:hover { border-color: var(--accent) }
+.opt[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent) }
+.opt .key { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid var(--line-strong); font-family: var(--font-mono); font-size: .8rem; color: var(--fg-2); background: var(--surface) }
+.opt.single .key { border-radius: 50% }
+.opt.multi .key { border-radius: 5px }
+.opt[aria-checked="true"] .key { background: var(--accent); border-color: var(--accent); color: var(--accent-ink) }
+.qnav { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between }
+.qnav .group { display: flex; gap: 8px; flex-wrap: wrap }
+.flag-on { border-color: var(--warn) !important; color: var(--warn) }
+.kbd { font-size: .78rem; color: var(--fg-3) }
+.kbd kbd { font-family: var(--font-mono); border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--surface) }
+.map { display: grid; gap: 14px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 70px) }
+.map-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px }
+.cell { aspect-ratio: 1; max-width: 100%; border-radius: 4px; border: 1px solid var(--line); background: var(--surface); font-family: var(--font-mono); font-size: .66rem;
+  display: grid; place-items: center; cursor: pointer; position: relative; color: var(--fg-3); padding: 0 }
+.cell.answered { background: var(--accent-soft); border-color: var(--accent); color: var(--accent) }
+.cell.answered::after { content: ""; position: absolute; bottom: 2px; width: 4px; height: 4px; border-radius: 50%; background: var(--accent) }
+.cell.skipped { background: var(--sunk); border-style: dashed; border-color: var(--fg-3); color: var(--fg-2) }
+.cell.flagged::before { content: "⚑"; position: absolute; top: -6px; right: -4px; font-size: .7rem; color: var(--warn) }
+.cell.current { outline: 2px solid var(--fg); outline-offset: 1px; color: var(--fg); font-weight: 700 }
+.legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; font-size: .78rem; color: var(--fg-2) }
+.legend span { display: flex; align-items: center; gap: 6px }
+.legend i { width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--line); display: inline-grid; place-items: center; font-style: normal; font-size: .6rem; flex: none }
+.map-toggle { display: none }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); z-index: 20; background: var(--fg); color: var(--bg);
+  padding: 12px 18px; border-radius: var(--r-sm); box-shadow: var(--shadow); font-weight: 500; max-width: calc(100vw - 32px) }
+.modal-back { position: fixed; inset: 0; z-index: 30; background: rgba(10, 14, 22, .5); display: grid; place-items: center; padding: 16px }
+.modal { background: var(--surface); border-radius: var(--r); padding: 24px; max-width: 460px; width: 100%; display: grid; gap: 14px; box-shadow: var(--shadow); border: 1px solid var(--line) }
+.modal .row { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap }
+
+/* Post-test Navigation Tabs */
+.nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px; background: var(--sunk); border: 1px solid var(--line); border-radius: var(--r) }
+.nav-tab { flex: 1 1 180px; min-height: 40px; padding: 8px 14px; border-radius: var(--r-sm); border: 1px solid transparent; background: transparent; cursor: pointer;
+  font-weight: 600; font-size: .9rem; color: var(--fg-2); display: inline-flex; align-items: center; justify-content: center; gap: 8px }
+.nav-tab:hover { color: var(--fg) }
+.nav-tab[aria-current="page"] { background: var(--surface); color: var(--fg); border-color: var(--line); box-shadow: var(--shadow) }
+
+/* Results */
+.score-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px; align-items: center }
+.score-big { font-family: var(--font-display); font-size: clamp(3.4rem, 9vw, 5.2rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums }
+.score-big small { font-size: .32em; color: var(--fg-3); font-weight: 500 }
+.level-name { font-family: var(--font-display); font-size: 1.32rem; font-weight: 600 }
+.rank-box { margin-top: 8px; padding: 14px 16px; border-radius: var(--r-sm); background: linear-gradient(135deg, var(--accent-soft), var(--purple-soft)); border: 1px solid var(--line); display: grid; gap: 6px }
+.rank-badge { font-family: var(--font-display); font-size: 1.18rem; font-weight: 700; color: var(--fg); display: flex; align-items: center; gap: 8px; flex-wrap: wrap }
+.rank-humor { color: var(--fg-2); font-size: .93rem; line-height: 1.5 }
+.stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden }
+.stat { background: var(--surface); padding: 14px 16px; display: grid; gap: 2px }
+.stat b { font-family: var(--font-display); font-size: 1.35rem; font-variant-numeric: tabular-nums }
+.stat span { font-size: .82rem; color: var(--fg-2); display: flex; gap: 6px; align-items: center }
+.charts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px }
+.chart-box { display: grid; gap: 12px; align-content: start; min-width: 0 }
+.chart-box svg { width: 100%; height: auto; display: block; overflow: hidden }
+.bars { display: grid; gap: 10px }
+.bar-row { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr) 48px; gap: 12px; align-items: center; font-size: .9rem }
+.bar-row .lbl { color: var(--fg-2); overflow-wrap: anywhere }
+.bar-track { height: 12px; background: var(--sunk); border-radius: 3px; position: relative }
+.bar-fill { height: 100%; border-radius: 0 4px 4px 0; background: var(--accent) }
+.bar-fill.weak { background: var(--bad) }
+.bar-fill.mid { background: var(--warn) }
+.bar-row .val { font-family: var(--font-mono); text-align: right; font-variant-numeric: tabular-nums }
+.split { display: flex; height: 14px; border-radius: 4px; overflow: hidden; gap: 2px; background: var(--surface) }
+.split div { height: 100% }
+.split-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .85rem; color: var(--fg-2) }
+.split-legend span { display: flex; gap: 6px; align-items: center }
+.sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block }
+.tag { display: inline-flex; gap: 5px; align-items: center; font-size: .76rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; white-space: nowrap }
+.tag.good { background: var(--good-soft); color: var(--good) }
+.tag.bad { background: var(--bad-soft); color: var(--bad) }
+.tag.warn { background: var(--warn-soft); color: var(--warn) }
+.tag.accent { background: var(--accent-soft); color: var(--accent) }
+.concepts { display: flex; flex-wrap: wrap; gap: 6px }
+.concepts .chip b { font-family: var(--font-mono); font-weight: 500; color: var(--fg-3); margin-left: 4px }
+.actions { display: flex; flex-wrap: wrap; gap: 10px }
+.tip { position: fixed; z-index: 25; pointer-events: none; background: var(--fg); color: var(--bg); padding: 6px 10px; border-radius: 5px; font-size: .8rem; max-width: 240px }
+
+/* Certificate Section */
+.cert-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px }
+.cert-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 14px }
+.cert-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; max-width: 100% }
+.cert-name-box { display: grid; gap: 4px; min-width: 0; flex: 1 1 220px }
+.cert-name-box label { font-size: .82rem; font-weight: 600; color: var(--fg-2) }
+.cert-stage { border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); background: #0c1222; box-shadow: var(--shadow) }
+.cert-stage canvas { display: block; width: 100%; height: auto }
+.cert-disclaimer { font-size: .82rem; color: var(--fg-3) }
+
+/* Personal Development Plan */
+.plan-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px }
+.plan-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px }
+.plan-head > div { min-width: 0; max-width: 100% }
+.plan-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px }
+.plan-kpi { padding: 14px 16px; border-radius: var(--r-sm); background: var(--sunk); border: 1px solid var(--line); display: grid; gap: 3px }
+.plan-kpi b { font-family: var(--font-display); font-size: 1.25rem }
+.plan-kpi span { font-size: .82rem; color: var(--fg-2) }
+.plan-cards { display: grid; gap: 16px }
+.plan-card { border: 1px solid var(--line); border-radius: var(--r); padding: 20px; background: var(--surface); display: grid; gap: 16px; min-width: 0 }
+.plan-card.prio-critical { border-left: 4px solid var(--bad) }
+.plan-card.prio-high { border-left: 4px solid var(--warn) }
+.plan-card.prio-medium { border-left: 4px solid var(--accent) }
+.plan-card-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between }
+.plan-card-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
+.plan-qlinks { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
+.qjump { border: 1px solid var(--line-strong); background: var(--sunk); color: var(--fg); border-radius: 999px; padding: 3px 10px; font-family: var(--font-mono); font-size: .78rem; cursor: pointer }
+.qjump:hover { border-color: var(--accent); color: var(--accent) }
+.plan-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px }
+.plan-block { display: grid; gap: 8px; align-content: start; min-width: 0 }
+.plan-block h4 { font-size: .86rem; text-transform: uppercase; letter-spacing: .04em; color: var(--fg-3) }
+.plan-gaps { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px }
+.plan-gaps li { padding: 10px 12px; border-radius: var(--r-sm); background: var(--sunk); font-size: .9rem; display: grid; gap: 3px; overflow-wrap: anywhere }
+.plan-gaps li b { color: var(--fg); font-weight: 600 }
+.plan-gaps li span { color: var(--fg-2); font-size: .86rem }
+.res-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px }
+.res-list li { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-size: .9rem; overflow-wrap: anywhere }
+.res-list a { overflow-wrap: anywhere }
+.res-type { font-size: .72rem; font-family: var(--font-mono); padding: 1px 6px; border-radius: 4px; background: var(--sunk); color: var(--fg-3); flex: none }
+.practice-box { background: var(--accent-soft); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 14px 16px; display: grid; gap: 8px }
+.practice-box h4 { color: var(--accent); font-size: .86rem; text-transform: uppercase; letter-spacing: .04em }
+.practice-box ol { margin: 0; padding-left: 1.25em; display: grid; gap: 6px; font-size: .92rem; color: var(--fg) }
+
+/* Review */
+.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center }
+.seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: var(--r-sm); overflow: hidden; flex-wrap: wrap }
+.seg button { border: 0; background: var(--surface); padding: 7px 12px; cursor: pointer; font-size: .88rem; border-right: 1px solid var(--line) }
+.seg button:last-child { border-right: 0 }
+.seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg) }
+select { min-height: 36px; border-radius: var(--r-sm); border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg); padding: 0 10px; font: inherit; font-size: .88rem; max-width: 100%; min-width: 0; width: 100%; max-inline-size: 100% }
+@media (min-width: 561px) { select { width: auto; max-width: 340px } }
+.rv { display: grid; gap: 12px; padding: 20px 0; border-top: 1px solid var(--line); scroll-margin-top: 24px }
+.rv.highlight { background: var(--accent-soft); padding: 20px 16px; border-radius: var(--r); border-top-color: transparent }
+.rv-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.rv-opts { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none }
+.rv-opts li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 10px; padding: 8px 12px; border-radius: var(--r-sm); border: 1px solid var(--line); font-size: .93rem; align-items: start }
+.rv-opts li.is-correct { border-color: var(--good); background: var(--good-soft) }
+.rv-opts li.is-wrong { border-color: var(--bad); background: var(--bad-soft) }
+.rv-opts .mk { font-family: var(--font-mono); font-size: .8rem; color: var(--fg-3) }
+.rv-opts .note-s { font-size: .76rem; font-weight: 600; white-space: nowrap }
+.expl { background: var(--sunk); border-radius: var(--r-sm); padding: 14px 16px; font-size: .93rem; color: var(--fg-2); display: grid; gap: 8px }
+.expl-title { font-weight: 600; color: var(--fg); font-size: .86rem }
+.expl-src { font-size: .85rem; padding-top: 6px; border-top: 1px solid var(--line); display: grid; gap: 3px }
+.empty { padding: 32px 0; color: var(--fg-2) }
+
+@media (max-width: 900px) {
+  .hero, .two, .charts, .score-head, .plan-grid { grid-template-columns: minmax(0, 1fr) }
+  .areas { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .testgrid { grid-template-columns: minmax(0, 1fr) }
+  .map { position: static; display: none }
+  .map.open { display: grid }
+  .map-toggle { display: inline-flex }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .stats .stat:last-child { grid-column: span 2 }
+  .plan-summary { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 560px) {
+  .areas, .facts { grid-template-columns: minmax(0, 1fr) }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .stats .stat:last-child { grid-column: 1 / -1 }
+  .theme-btn { padding: 0 8px; font-size: .8rem }
+  .bar-row { grid-template-columns: minmax(0, 1fr) 48px }
+  .bar-row .lbl { grid-column: 1 / -1 }
+  .kbd { display: none }
+  .rv-opts li { grid-template-columns: 24px minmax(0, 1fr) }
+  .rv-opts .note-s { grid-column: 2 }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }
+</style>
+</head>
+<body>
+
+<div id="app"><div class="wrap"><p class="muted">Загружаем тест…</p></div></div>
+
+<script>
+(() => {
+'use strict';
+const STORE_KEY = 'aica.state.v1';
+const THEME_KEY = 'aica.theme';
+const DURATION_MS = 60 * 60 * 1000;
+const WARN_AT = [15, 5, 1];
+const CERT_DISCLAIMER = 'Сертификат подтверждает прохождение диагностического теста и не является официальной профессиональной сертификацией.';
+
+const LEVELS_TEXT = [
+  {
+    min: 0, max: 20,
+    name: 'Поверхностное знакомство с ИИ',
+    title: 'Повелитель кнопки «Сгенерировать»',
+    emoji: '✨',
+    humor: 'Вы смело нажимаете «Сгенерировать» и не боитесь чистого листа — это уже отличный старт! Нейросети пока воспринимаются как загадочная магия, но стоит заглянуть под капот, и они станут вашим надёжным помощником. Самое интересное у вас впереди.',
+    text: 'Вы знаете отдельные инструменты, но цельная картина ИИ-экосистемы пока не сложилась: путаются понятия, различия между моделями и подходами неочевидны. Начните с основ: как работают языковые модели, что такое контекст и инструменты, и почему ответы нужно проверять.'
+  },
+  {
+    min: 21, max: 40,
+    name: 'Базовый практический уровень',
+    title: 'Укротитель промптов',
+    emoji: '🧭',
+    humor: 'Нейросети уже приносят вам черновики писем, идеи и таблицы — главное, присматривать, чтобы они не начали выдумывать несуществующие ссылки. Базовый контакт налажен, пора переходить от удачных формулировок к системной работе с контекстом и инструментами.',
+    text: 'Вы уверенно пользуетесь нейросетями в повседневных задачах и знаете базовые понятия. Выбор модели и архитектуры под задачу, управление контекстом и агенты пока даются с трудом. Следующий шаг: осознанно сравнивать инструменты и учитывать их ограничения.'
+  },
+  {
+    min: 41, max: 60,
+    name: 'Уверенный уровень ИИ-компетентности',
+    title: 'Нейросетевой джедай',
+    emoji: '⚡',
+    humor: 'Сила контекста уже на вашей стороне: вы уверенно отличаете модели друг от друга и умеете направить их в нужное русло. До звания гранд-мастера осталось приручить агентные циклы, тонкую оценку качества и защиту от хитрых промпт-инъекций.',
+    text: 'Вы понимаете, как устроены современные модели и инструменты, и умеете подобрать решение для типовой задачи. Сложнее даются комбинированные системы, агенты и оценка рисков. Развивайте системный взгляд: как модель, контекст, инструменты и проверка качества работают вместе.'
+  },
+  {
+    min: 61, max: 80,
+    name: 'Продвинутый профессиональный уровень',
+    title: 'Архитектор искусственного разума',
+    emoji: '🏛️',
+    humor: 'Вы не просто общаетесь с ИИ, а проектируете из него рабочие системы: знаете, где нужен RAG, зачем проверять качество через evals и почему промпт — лишь вершина айсберга. Пара штрихов на экспертных кейсах — и можно собирать свой совет нейросетей.',
+    text: 'Вы разбираетесь в архитектуре ИИ-систем, умеете комбинировать модели и инструменты и видите ограничения технологий. Точки роста: экспертные кейсы, где нужно одновременно взвесить качество, стоимость, безопасность и эффективность.'
+  },
+  {
+    min: 81, max: 90,
+    name: 'Высокий профессиональный уровень',
+    title: 'ИИ-шаман высшего порядка',
+    emoji: '🔮',
+    humor: 'Модели чувствуют ваше присутствие и перестают галлюцинировать на всякий случай. Вы видите экосистему целиком — от квантизации и MCP до экономики внедрения и безопасности — и почти не попадаетесь в ловушки громких маркетинговых обещаний.',
+    text: 'Вы системно понимаете ИИ-экосистему и уверенно проектируете решения для бизнеса. Ошибок немного, и они обычно в узких темах. Обратите внимание на конкретные пробелы в плане развития ниже.'
+  },
+  {
+    min: 91, max: 100,
+    name: 'Экспертный прикладной уровень',
+    title: 'Человек, которого боятся нейросети',
+    emoji: '🏆',
+    humor: 'Если модель захочет выдумать источник или схалтурить на длинном контексте, она дважды подумает, стоит ли связываться именно с вами. Потрясающая широта и глубина понимания ИИ-экосистемы — и отличный повод поделиться сертификатом с коллегами!',
+    text: 'Вы показали экспертное понимание проверяемых направлений: от устройства моделей до проектирования, внедрения и контроля качества ИИ-решений. Это диагностическая оценка, а не официальная сертификация: она отражает широту и глубину знаний в рамках теста.'
+  }
+];
+
+let DATA = null;
+let S = null;
+let storageOk = true;
+let view = { screen: 'home', mapOpen: false, modal: null, toast: null, filter: 'all', area: '0', level: '0', planArea: '0', focusQ: null };
+let tick = null;
+
+const $app = document.getElementById('app');
+const stripFmt = s => String(s || '').replace(/\s*\((выберите[^)]*)\)\s*$/i, '');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+/* ---------- storage ---------- */
+function load() {
+  try { const raw = localStorage.getItem(STORE_KEY); return raw ? JSON.parse(raw) : null; }
+  catch { storageOk = false; return null; }
+}
+function save() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); storageOk = true; }
+  catch { storageOk = false; }
+}
+function clearState() { S = null; try { localStorage.removeItem(STORE_KEY); } catch { storageOk = false; } }
+
+/* ---------- theme ---------- */
+function applyTheme(t) {
+  const root = document.documentElement;
+  if (t === 'light' || t === 'dark') root.setAttribute('data-theme', t); else root.removeAttribute('data-theme');
+}
+function getTheme() { try { return localStorage.getItem(THEME_KEY) || 'system'; } catch { return 'system'; } }
+function cycleTheme() {
+  const order = ['system', 'light', 'dark'];
+  const next = order[(order.indexOf(getTheme()) + 1) % 3];
+  try { localStorage.setItem(THEME_KEY, next); } catch {}
+  applyTheme(next); render();
+}
+const THEME_LABEL = { system: '◐ Тема: авто', light: '☀ Светлая тема', dark: '☾ Тёмная тема' };
+
+/* ---------- helpers ---------- */
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+const Q = i => DATA.questions[i];
+const areaName = id => (DATA.areas.find(a => a.id === id) || {}).name || '';
+const areaShort = id => (DATA.areas.find(a => a.id === id) || {}).short || areaName(id);
+const levelName = id => (DATA.levels.find(l => l.id === id) || {}).name || '';
+const displayName = () => (S && S.name && S.name.trim()) ? S.name.trim() : 'Участник теста';
+function fmtTime(ms) {
+  const t = Math.max(0, Math.round(ms / 1000));
+  const m = Math.floor(t / 60), s = t % 60;
+  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+function fmtDuration(ms) {
+  const t = Math.max(0, Math.round(ms / 1000));
+  const m = Math.floor(t / 60), s = t % 60;
+  return m + ' мин ' + String(s).padStart(2, '0') + ' с';
+}
+function fmtDateRu(ts) {
+  try {
+    return new Date(ts || Date.now()).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+  } catch {
+    return new Date(ts || Date.now()).toISOString().slice(0, 10);
+  }
+}
+function plural(n, one, few, many) {
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return one;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+  return many;
+}
+function statusOf(i) {
+  const a = S.answers[i];
+  if (a && a.length) return 'answered';
+  if (S.visited[i]) return 'skipped';
+  return 'unseen';
+}
+function answeredCount() { return DATA.questions.reduce((n, _, i) => n + (S.answers[i] && S.answers[i].length ? 1 : 0), 0); }
+
+/* ---------- scoring ---------- */
+function isCorrect(i) {
+  const sel = (S.answers[i] || []).map(d => S.order[i][d]).sort((a, b) => a - b);
+  const key = Q(i).correct.slice().sort((a, b) => a - b);
+  return sel.length === key.length && sel.every((v, k) => v === key[k]);
+}
+function computeResult() {
+  const n = DATA.questions.length;
+  const per = DATA.questions.map((q, i) => {
+    const answered = !!(S.answers[i] && S.answers[i].length);
+    return { i, n: q.n, area: q.area, level: q.level, answered, correct: answered && isCorrect(i) };
+  });
+  const correct = per.filter(p => p.correct).length;
+  const skipped = per.filter(p => !p.answered).length;
+  const wrong = n - correct - skipped;
+  const byArea = DATA.areas.map(a => {
+    const xs = per.filter(p => p.area === a.id);
+    const c = xs.filter(p => p.correct).length;
+    return { id: a.id, total: xs.length, correct: c, pct: xs.length ? Math.round(100 * c / xs.length) : 0 };
+  });
+  const byLevel = DATA.levels.map(l => {
+    const xs = per.filter(p => p.level === l.id);
+    const c = xs.filter(p => p.correct).length;
+    return { id: l.id, total: xs.length, correct: c, pct: xs.length ? Math.round(100 * c / xs.length) : 0 };
+  });
+  const score = Math.round(100 * correct / n);
+  return { n, correct, wrong, skipped, score, byArea, byLevel, per, elapsed: Math.min(DURATION_MS, (S.finishedAt || Date.now()) - S.startedAt) };
+}
+function levelFor(score) { return LEVELS_TEXT.find(l => score >= l.min && score <= l.max) || LEVELS_TEXT[0]; }
+
+/* ---------- personalized development plan (purely from user's exact mistakes & skips) ---------- */
+function buildDevelopmentPlan(R) {
+  const missed = R.per.filter(p => !p.correct);
+  const modList = DATA.learning_modules || [];
+  const modMap = Object.fromEntries(modList.map(m => [m.id, m]));
+  const totalByMod = {};
+  DATA.questions.forEach(q => {
+    const mid = q.study && q.study.module_id;
+    if (mid) totalByMod[mid] = (totalByMod[mid] || 0) + 1;
+  });
+
+  const concepts = new Map();
+  const byMod = new Map();
+
+  missed.forEach(p => {
+    const q = Q(p.i);
+    (q.concepts || []).forEach(c => {
+      const e = concepts.get(c) || { c, n: 0, qs: [] };
+      e.n++; e.qs.push(q.n);
+      concepts.set(c, e);
+    });
+    const mid = (q.study && q.study.module_id) || `area-${q.area}`;
+    let entry = byMod.get(mid);
+    if (!entry) {
+      const m = modMap[mid] || {
+        id: mid, area: q.area, title: areaName(q.area),
+        knowledge: '', technologies: [], skills: [], resources: [], practices: []
+      };
+      entry = {
+        module: m,
+        totalInModule: totalByMod[mid] || 1,
+        missed: [],
+        wrongCount: 0,
+        skippedCount: 0,
+        severity: 0,
+        concepts: new Set(),
+        resources: [],
+        resSeen: new Set()
+      };
+      byMod.set(mid, entry);
+    }
+    entry.missed.push({
+      n: q.n, i: p.i, level: q.level, answered: p.answered,
+      competency: (q.study && q.study.competency) || (q.concepts || []).join(', '),
+      action: (q.study && q.study.action) || ''
+    });
+    if (p.answered) entry.wrongCount++; else entry.skippedCount++;
+    // Foundational mistakes (L1-L2) carry higher remediation priority than a single L5 miss
+    entry.severity += (6 - q.level) + (p.answered ? 1.5 : 1.0);
+    (q.concepts || []).forEach(c => entry.concepts.add(c));
+
+    // Attach exact source from the missed question first so resources match user's specific mistakes
+    const qSrc = (q.source && q.source.url)
+      ? { title: q.source.title || q.source.url, url: q.source.url, type: `Вопрос №${q.n}` }
+      : (q.study && q.study.resource && q.study.resource.url)
+        ? { title: q.study.resource.title, url: q.study.resource.url, type: `Вопрос №${q.n}` }
+        : null;
+    if (qSrc && !entry.resSeen.has(qSrc.url)) {
+      entry.resSeen.add(qSrc.url);
+      entry.resources.push(qSrc);
+    }
+  });
+
+  // Enrich each module entry with module-level curated official docs & classify priority
+  const items = [...byMod.values()].map(entry => {
+    (entry.module.resources || []).forEach(r => {
+      if (r.url && !entry.resSeen.has(r.url)) {
+        entry.resSeen.add(r.url);
+        entry.resources.push(r);
+      }
+    });
+    const missRatio = entry.missed.length / Math.max(1, entry.totalInModule);
+    const hasBasicGap = entry.missed.some(m => m.level <= 2);
+    let priority = 'medium', priorityLabel = 'Средний приоритет', priorityTag = 'accent';
+    if (entry.missed.length >= 3 || (entry.missed.length >= 2 && (missRatio >= 0.5 || hasBasicGap)) || (missRatio >= 0.75 && entry.missed.length >= 2)) {
+      priority = 'critical'; priorityLabel = 'Критический приоритет'; priorityTag = 'bad';
+    } else if (entry.missed.length >= 2 || hasBasicGap || missRatio >= 0.5) {
+      priority = 'high'; priorityLabel = 'Высокий приоритет'; priorityTag = 'warn';
+    }
+    const techList = [...new Set([...entry.concepts, ...(entry.module.technologies || [])])];
+    entry.missed.sort((a, b) => a.level - b.level || a.n - b.n);
+    return {
+      ...entry,
+      missRatio,
+      priority,
+      priorityLabel,
+      priorityTag,
+      technologies: techList,
+      resources: entry.resources.slice(0, 6)
+    };
+  });
+
+  const prioOrder = { critical: 0, high: 1, medium: 2 };
+  items.sort((a, b) => prioOrder[a.priority] - prioOrder[b.priority] || b.severity - a.severity || b.missed.length - a.missed.length || a.module.area - b.module.area);
+
+  const topConcepts = [...concepts.values()].sort((a, b) => b.n - a.n || a.c.localeCompare(b.c, 'ru')).slice(0, 14);
+  const strong = R.byArea.filter(a => a.pct >= 80).sort((a, b) => b.pct - a.pct);
+  const hardLevels = R.byLevel.filter(l => l.pct < 50);
+  return { items, topConcepts, strong, hardLevels, totalMissed: missed.length };
+}
+
+/* ---------- flow ---------- */
+function startTest(name) {
+  const now = Date.now();
+  S = {
+    v: 1, dataVersion: DATA.version, name: name.trim(), startedAt: now, deadline: now + DURATION_MS, finishedAt: null,
+    order: DATA.questions.map(() => shuffle([0, 1, 2, 3])),
+    answers: {}, visited: {}, flagged: {}, current: 0, warned: {}
+  };
+  S.visited[0] = true;
+  save();
+  view.screen = 'test';
+  render(); startTick();
+}
+function finishTest(auto) {
+  if (!S || S.finishedAt) return;
+  S.finishedAt = Math.min(Date.now(), S.deadline);
+  S.auto = !!auto;
+  save(); stopTick();
+  view.modal = null; view.screen = 'results'; view.planArea = '0';
+  window.scrollTo(0, 0);
+  render();
+}
+function retake() {
+  clearState();
+  view = { screen: 'home', mapOpen: false, modal: null, toast: null, filter: 'all', area: '0', level: '0', planArea: '0', focusQ: null };
+  render(); window.scrollTo(0, 0);
+}
+function goTo(i) {
+  if (!S || S.finishedAt) return;
+  if (i < 0 || i >= DATA.questions.length) return;
+  S.current = i; S.visited[i] = true; save();
+  view.mapOpen = false;
+  render();
+  const h = document.querySelector('.qtext'); if (h) h.focus({ preventScroll: true });
+  window.scrollTo({ top: 0 });
+}
+function toggleOption(d) {
+  if (!S || S.finishedAt) return;
+  const i = S.current, q = Q(i);
+  let a = (S.answers[i] || []).slice();
+  if (q.type === 'single') a = a[0] === d ? [] : [d];
+  else a = a.includes(d) ? a.filter(x => x !== d) : a.concat(d).sort();
+  if (a.length) S.answers[i] = a; else delete S.answers[i];
+  save(); render();
+}
+function toggleFlag() {
+  if (!S || S.finishedAt) return;
+  const i = S.current;
+  if (S.flagged[i]) delete S.flagged[i]; else S.flagged[i] = true;
+  save(); render();
+}
+function showToast(text) {
+  view.toast = text; renderToast();
+  clearTimeout(showToast.t); showToast.t = setTimeout(() => { view.toast = null; renderToast(); }, 6000);
+}
+
+/* ---------- timer ---------- */
+function startTick() { stopTick(); tick = setInterval(onTick, 1000); onTick(); }
+function stopTick() { if (tick) clearInterval(tick); tick = null; }
+function onTick() {
+  if (!S || S.finishedAt) { stopTick(); return; }
+  const left = S.deadline - Date.now();
+  if (left <= 0) { finishTest(true); showToast('Время вышло. Тест завершён, ответы сохранены.'); return; }
+  for (const m of WARN_AT) {
+    if (left <= m * 60000 && !S.warned[m]) {
+      S.warned[m] = true; save();
+      showToast(m === 1 ? 'Осталась 1 минута. Тест завершится автоматически.' : `Осталось ${m} ${plural(m, 'минута', 'минуты', 'минут')}.`);
+    }
+  }
+  const el = document.getElementById('timer');
+  if (el) {
+    el.textContent = fmtTime(left);
+    el.className = 'timer' + (left <= 60000 ? ' crit' : left <= 5 * 60000 ? ' low' : '');
+    el.setAttribute('aria-label', 'Осталось ' + fmtTime(left));
+  }
+}
+
+/* ---------- certificate canvas + PNG + pure-JS PDF (pixel-perfect Cyrillic) ---------- */
+function wrapTextLines(ctx, text, maxW) {
+  const words = String(text || '').split(/\s+/).filter(Boolean);
+  const lines = [];
+  let line = '';
+  for (const w of words) {
+    const test = line ? line + ' ' + w : w;
+    if (ctx.measureText(test).width <= maxW) line = test;
+    else {
+      if (line) lines.push(line);
+      line = w;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+function roundRectPath(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function drawCertificate(canvas, R) {
+  const W = 1600, H = 1130;
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  const L = levelFor(R.score);
+  const name = displayName();
+  const dateStr = fmtDateRu(S.finishedAt);
+
+  // Deep modern technological gradient background
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#0b1020');
+  bg.addColorStop(0.55, '#111a34');
+  bg.addColorStop(1, '#0d1428');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle ambient radial glows
+  const g1 = ctx.createRadialGradient(260, 180, 20, 260, 180, 560);
+  g1.addColorStop(0, 'rgba(72, 128, 255, 0.24)');
+  g1.addColorStop(1, 'rgba(72, 128, 255, 0)');
+  ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+
+  const g2 = ctx.createRadialGradient(1360, 920, 20, 1360, 920, 540);
+  g2.addColorStop(0, 'rgba(138, 92, 246, 0.22)');
+  g2.addColorStop(1, 'rgba(138, 92, 246, 0)');
+  ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+
+  // Subtle tech grid
+  ctx.strokeStyle = 'rgba(148, 175, 255, 0.055)';
+  ctx.lineWidth = 1;
+  for (let x = 80; x < W; x += 64) { ctx.beginPath(); ctx.moveTo(x, 48); ctx.lineTo(x, H - 48); ctx.stroke(); }
+  for (let y = 80; y < H; y += 64) { ctx.beginPath(); ctx.moveTo(48, y); ctx.lineTo(W - 48, y); ctx.stroke(); }
+
+  // Outer frame & inner hairline
+  roundRectPath(ctx, 44, 44, W - 88, H - 88, 28);
+  ctx.strokeStyle = 'rgba(126, 160, 255, 0.34)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  roundRectPath(ctx, 58, 58, W - 116, H - 116, 20);
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  // Top header: Brand mark + Title + Date
+  roundRectPath(ctx, 108, 104, 48, 48, 11);
+  const bm = ctx.createLinearGradient(108, 104, 156, 152);
+  bm.addColorStop(0, '#3b6ef6'); bm.addColorStop(1, '#7c5cff');
+  ctx.fillStyle = bm; ctx.fill();
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '700 22px "JetBrains Mono", monospace';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('AI', 132, 129);
+
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#eef2ff';
+  ctx.font = '700 26px "Onest", "Inter", system-ui, sans-serif';
+  ctx.fillText('AI Competency Assessment', 174, 128);
+  ctx.fillStyle = '#8fa4d8';
+  ctx.font = '500 15px "JetBrains Mono", monospace';
+  ctx.fillText('ДИАГНОСТИЧЕСКИЙ СЕРТИФИКАТ ПРОХОЖДЕНИЯ', 174, 152);
+
+  // Date pill on top right
+  const dateText = `Дата: ${dateStr}`;
+  ctx.font = '500 18px "JetBrains Mono", monospace';
+  const dw = ctx.measureText(dateText).width + 40;
+  roundRectPath(ctx, W - 108 - dw, 106, dw, 44, 22);
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.06)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(148, 175, 255, 0.25)'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.fillStyle = '#cbd6f5';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(dateText, W - 108 - dw / 2, 129);
+
+  // Horizontal divider
+  ctx.strokeStyle = 'rgba(148, 175, 255, 0.16)';
+  ctx.beginPath(); ctx.moveTo(108, 186); ctx.lineTo(W - 108, 186); ctx.stroke();
+
+  // Left main column: Recipient name, Rank badge, Humor, Prof level
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#7ea0ff';
+  ctx.font = '600 17px "JetBrains Mono", monospace';
+  ctx.fillText('ПОДТВЕРЖДАЕТСЯ, ЧТО УЧАСТНИК', 108, 252);
+
+  // Dynamic font size for participant name
+  let nameSize = 58;
+  ctx.font = `700 ${nameSize}px "Onest", "Inter", system-ui, sans-serif`;
+  while (nameSize > 32 && ctx.measureText(name).width > 940) {
+    nameSize -= 3;
+    ctx.font = `700 ${nameSize}px "Onest", "Inter", system-ui, sans-serif`;
+  }
+  ctx.fillStyle = '#ffffff';
+  ctx.fillText(name, 108, 326);
+
+  ctx.fillStyle = '#a9b6d6';
+  ctx.font = '400 22px "Inter", system-ui, sans-serif';
+  ctx.fillText('успешно прошёл(а) диагностическое тестирование «AI Competency Assessment»', 108, 376);
+
+  // Humorous Rank Card
+  roundRectPath(ctx, 108, 412, 956, 206, 18);
+  const rc = ctx.createLinearGradient(108, 412, 1064, 618);
+  rc.addColorStop(0, 'rgba(59, 110, 246, 0.20)');
+  rc.addColorStop(1, 'rgba(124, 92, 255, 0.20)');
+  ctx.fillStyle = rc; ctx.fill();
+  ctx.strokeStyle = 'rgba(126, 160, 255, 0.42)'; ctx.lineWidth = 1.5; ctx.stroke();
+
+  ctx.fillStyle = '#9bb8ff';
+  ctx.font = '600 15px "JetBrains Mono", monospace';
+  ctx.fillText('ПРИСВОЕННОЕ ЗВАНИЕ', 142, 452);
+
+  let titleSize = 36;
+  const rankTitle = `«${L.title}»`;
+  ctx.font = `700 ${titleSize}px "Onest", "Inter", system-ui, sans-serif`;
+  while (titleSize > 24 && ctx.measureText(rankTitle).width > 888) {
+    titleSize -= 2;
+    ctx.font = `700 ${titleSize}px "Onest", "Inter", system-ui, sans-serif`;
+  }
+  ctx.fillStyle = '#ffffff';
+  ctx.fillText(rankTitle, 142, 502);
+
+  ctx.fillStyle = '#d3dcf5';
+  ctx.font = '400 19px "Inter", system-ui, sans-serif';
+  const humorLines = wrapTextLines(ctx, L.humor, 888).slice(0, 3);
+  humorLines.forEach((ln, idx) => ctx.fillText(ln, 142, 542 + idx * 28));
+
+  // Right Score Gauge Card
+  roundRectPath(ctx, 1102, 232, 390, 386, 22);
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.045)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(148, 175, 255, 0.24)'; ctx.lineWidth = 1.5; ctx.stroke();
+
+  const gx = 1297, gy = 398, gr = 110;
+  ctx.beginPath(); ctx.arc(gx, gy, gr, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.10)'; ctx.lineWidth = 16; ctx.stroke();
+
+  const startA = -Math.PI / 2;
+  const endA = startA + Math.PI * 2 * Math.max(0.015, R.score / 100);
+  const arcG = ctx.createLinearGradient(gx - gr, gy - gr, gx + gr, gy + gr);
+  arcG.addColorStop(0, '#4f86ff'); arcG.addColorStop(1, '#9d6dff');
+  ctx.beginPath(); ctx.arc(gx, gy, gr, startA, endA);
+  ctx.strokeStyle = arcG; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.stroke();
+  ctx.lineCap = 'butt';
+
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '700 72px "Onest", "Inter", system-ui, sans-serif';
+  ctx.fillText(String(R.score), gx, gy - 10);
+  ctx.fillStyle = '#9bb0df';
+  ctx.font = '500 22px "JetBrains Mono", monospace';
+  ctx.fillText('из 100 баллов', gx, gy + 44);
+
+  ctx.fillStyle = '#cbd6f5';
+  ctx.font = '600 18px "Onest", "Inter", system-ui, sans-serif';
+  const lvlLines = wrapTextLines(ctx, L.name, 340).slice(0, 2);
+  lvlLines.forEach((ln, idx) => ctx.fillText(ln, gx, 554 + idx * 24));
+
+  // Mini competency bars across the 6 areas
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#7ea0ff';
+  ctx.font = '600 15px "JetBrains Mono", monospace';
+  ctx.fillText('ПРОФИЛЬ ПО 6 НАПРАВЛЕНИЯМ', 108, 678);
+
+  const colW = 668, rowH = 66;
+  R.byArea.forEach((a, idx) => {
+    const col = idx % 2;
+    const row = Math.floor(idx / 2);
+    const x = 108 + col * (colW + 48);
+    const y = 702 + row * rowH;
+
+    ctx.fillStyle = '#dbe3f8';
+    ctx.font = '500 17px "Inter", system-ui, sans-serif';
+    ctx.fillText(areaShort(a.id), x, y + 18);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = a.pct >= 70 ? '#6ce09e' : a.pct >= 50 ? '#f0c05a' : '#f28b8b';
+    ctx.font = '600 17px "JetBrains Mono", monospace';
+    ctx.fillText(`${a.pct}%`, x + colW, y + 18);
+    ctx.textAlign = 'left';
+
+    roundRectPath(ctx, x, y + 30, colW, 10, 5);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.10)'; ctx.fill();
+
+    const fillW = Math.max(10, Math.round(colW * a.pct / 100));
+    roundRectPath(ctx, x, y + 30, fillW, 10, 5);
+    ctx.fillStyle = a.pct >= 70 ? '#4f86ff' : a.pct >= 50 ? '#e3b04b' : '#e06c75';
+    ctx.fill();
+  });
+
+  // Footer divider + official diagnostic disclaimer
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = 'rgba(148, 175, 255, 0.22)';
+  ctx.beginPath(); ctx.moveTo(108, 932); ctx.lineTo(W - 108, 932); ctx.stroke();
+
+  ctx.fillStyle = '#97a6cc';
+  ctx.font = '500 17px "Inter", system-ui, sans-serif';
+  const discLines = wrapTextLines(ctx, CERT_DISCLAIMER, 900);
+  discLines.forEach((ln, idx) => ctx.fillText(ln, 108, 972 + idx * 26));
+
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#7486b3';
+  ctx.font = '500 15px "JetBrains Mono", monospace';
+  ctx.fillText(`Версия банка: ${DATA.version} · 100 вопросов`, W - 108, 972);
+  ctx.fillText('magnetto-agency.github.io/ai-competency-assessment', W - 108, 998);
+}
+
+function buildPdfFromJpegBytes(jpegBytes, imgW, imgH) {
+  // Valid PDF 1.4, A4 landscape (841.89 x 595.28 pt), single DCTDecode image filling the page cleanly
+  const pageW = 841.89, pageH = 595.28;
+  const enc = new TextEncoder();
+  const chunks = [];
+  let offset = 0;
+  const offsets = [0];
+
+  const pushStr = s => { const b = enc.encode(s); chunks.push(b); offset += b.length; };
+  const pushBytes = b => { chunks.push(b); offset += b.length; };
+  const startObj = id => { offsets[id] = offset; pushStr(`${id} 0 obj\n`); };
+
+  pushStr('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
+
+  startObj(1);
+  pushStr('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+  startObj(2);
+  pushStr('<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+
+  startObj(3);
+  pushStr(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW.toFixed(2)} ${pageH.toFixed(2)}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
+
+  startObj(4);
+  pushStr(`<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`);
+  pushBytes(jpegBytes);
+  pushStr('\nendstream\nendobj\n');
+
+  const content = `q\n${pageW.toFixed(2)} 0 0 ${pageH.toFixed(2)} 0 0 cm\n/Im0 Do\nQ\n`;
+  startObj(5);
+  pushStr(`<< /Length ${content.length} >>\nstream\n${content}endstream\nendobj\n`);
+
+  const xrefOffset = offset;
+  pushStr('xref\n0 6\n0000000000 65535 f \n');
+  for (let i = 1; i <= 5; i++) {
+    pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+  }
+  pushStr(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`);
+
+  const total = chunks.reduce((s, c) => s + c.length, 0);
+  const out = new Uint8Array(total);
+  let pos = 0;
+  for (const c of chunks) { out.set(c, pos); pos += c.length; }
+  return new Blob([out], { type: 'application/pdf' });
+}
+
+function triggerDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1000);
+}
+
+async function renderCertificatePreview() {
+  const canvas = document.getElementById('cert-canvas');
+  if (!canvas || !S || !S.finishedAt) return;
+  try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch {}
+  drawCertificate(canvas, computeResult());
+}
+
+async function downloadCertificate(format) {
+  const canvas = document.getElementById('cert-canvas') || document.createElement('canvas');
+  try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch {}
+  drawCertificate(canvas, computeResult());
+
+  const safeSlug = displayName().toLowerCase().replace(/[^a-zа-яё0-9]+/gi, '-').replace(/^-|-$/g, '').slice(0, 32) || 'participant';
+  if (format === 'png') {
+    canvas.toBlob(blob => {
+      if (!blob) { showToast('Не удалось сформировать PNG-сертификат.'); return; }
+      triggerDownload(blob, `ai-competency-certificate-${safeSlug}.png`);
+      showToast('Сертификат в формате PNG скачан.');
+    }, 'image/png');
+  } else {
+    const dataUrl = canvas.toDataURL('image/jpeg', 0.94);
+    const bin = atob(dataUrl.split(',')[1]);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const pdfBlob = buildPdfFromJpegBytes(bytes, canvas.width, canvas.height);
+    triggerDownload(pdfBlob, `ai-competency-certificate-${safeSlug}.pdf`);
+    showToast('Сертификат в формате PDF скачан.');
+  }
+}
+
+/* ---------- render ---------- */
+function topbar(extra = '') {
+  return `<header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">AI</span>AI Competency Assessment</div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${extra}
+      <button class="btn ghost theme-btn" data-act="theme" title="Переключить тему">${THEME_LABEL[getTheme()]}</button></div>
+  </header>`;
+}
+function postTestNav(R, plan) {
+  return `<nav class="nav-tabs" aria-label="Разделы результатов">
+    <button class="nav-tab" data-act="to-results" ${view.screen === 'results' ? 'aria-current="page"' : ''}>Результаты, звание и сертификат</button>
+    <button class="nav-tab" data-act="to-plan" ${view.screen === 'results' ? '' : ''}>Что мне стоит подучить <span class="chip accent mono">${plan.items.length}</span></button>
+    <button class="nav-tab" data-act="to-review" ${view.screen === 'review' ? 'aria-current="page"' : ''}>Подробный разбор ответов <span class="chip mono">${R.n}</span></button>
+  </nav>`;
+}
+function render() {
+  if (!DATA) return;
+  if (view.screen === 'test' && S && !S.finishedAt) $app.innerHTML = renderTest();
+  else if (view.screen === 'results' && S && S.finishedAt) $app.innerHTML = renderResults();
+  else if (view.screen === 'review' && S && S.finishedAt) $app.innerHTML = renderReview();
+  else { view.screen = 'home'; $app.innerHTML = renderHome(); }
+  renderModal(); renderToast();
+  if (view.screen === 'test') onTick();
+  if (view.screen === 'results' && S && S.finishedAt) renderCertificatePreview();
+  if (view.screen === 'review' && view.focusQ) {
+    const target = document.getElementById(`rv-q-${view.focusQ}`);
+    if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+  }
+}
+function renderToast() {
+  let el = document.getElementById('toast');
+  if (!view.toast) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+  el.textContent = view.toast;
+}
+function renderModal() {
+  let el = document.getElementById('modal');
+  if (!view.modal) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement('div'); el.id = 'modal'; document.body.appendChild(el); }
+  if (view.modal === 'finish') {
+    const n = DATA.questions.length, ans = answeredCount(), left = n - ans;
+    const flagged = Object.keys(S.flagged).length;
+    el.innerHTML = `<div class="modal-back" data-act="modal-close"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt" data-stop="1">
+      <h2 id="mt">Завершить тест?</h2>
+      <p>${left ? `Без ответа ${left} ${plural(left, 'вопрос', 'вопроса', 'вопросов')} из ${n}. Они будут засчитаны как пропущенные.` : 'Вы ответили на все вопросы.'}
+      ${flagged ? ` Отмечено для повторного просмотра: ${flagged}.` : ''}</p>
+      <p class="muted">После завершения ответы изменить нельзя. Осталось времени: <span class="mono">${fmtTime(S.deadline - Date.now())}</span>.</p>
+      <div class="row"><button class="btn" data-act="modal-close" id="m-cancel">Вернуться к тесту</button><button class="btn primary" data-act="finish-confirm" id="m-ok">Завершить</button></div>
+    </div></div>`;
+    setTimeout(() => { const b = document.getElementById('m-cancel'); if (b) b.focus(); }, 0);
+  } else if (view.modal === 'retake') {
+    el.innerHTML = `<div class="modal-back" data-act="modal-close"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt" data-stop="1">
+      <h2 id="mt">Пройти тест заново?</h2>
+      <p>Текущие результаты будут удалены из этого браузера. Если хотите их сохранить, сначала скачайте сертификат или скопируйте результаты.</p>
+      <div class="row"><button class="btn" data-act="modal-close" id="m-cancel">Отмена</button><button class="btn primary" data-act="retake-confirm">Начать заново</button></div>
+    </div></div>`;
+    setTimeout(() => { const b = document.getElementById('m-cancel'); if (b) b.focus(); }, 0);
+  }
+}
+
+function renderHome() {
+  const n = DATA.questions.length;
+  const resume = S && !S.finishedAt && S.deadline > Date.now();
+  const done = S && S.finishedAt;
+  const startBlock = resume ? `
+    <div class="start panel">
+      <h3>У вас есть незавершённый тест</h3>
+      <p class="muted">${esc(displayName())}, отвечено ${answeredCount()} из ${n}. Таймер продолжает идти: осталось <span class="mono">${fmtTime(S.deadline - Date.now())}</span>.</p>
+      <div class="row"><button class="btn primary" data-act="resume">Продолжить тест</button><button class="btn" data-act="retake-ask">Начать заново</button></div>
+    </div>` : done ? `
+    <div class="start panel">
+      <h3>Тест пройден</h3>
+      <p class="muted">${esc(displayName())}, ваш результат: <b>${computeResult().score} из 100</b> — «${esc(levelFor(computeResult().score).title)}».</p>
+      <div class="row"><button class="btn primary" data-act="to-results">Открыть результаты и сертификат</button><button class="btn" data-act="retake-ask">Пройти заново</button></div>
+    </div>` : `
+    <form class="start panel" id="start-form" novalidate>
+      <label for="name">Как вас зовут? <span class="muted" style="font-weight:400">(для сертификата)</span></label>
+      <input class="field" id="name" name="name" autocomplete="name" maxlength="80" placeholder="Имя и фамилия (можно указать позже)">
+      <p class="muted" style="font-size:.85rem">Имя отображается на экране результатов и в персональном сертификате — его можно указать сейчас или изменить после теста. Ответы никуда не отправляются.</p>
+      <div class="row"><button class="btn primary" type="submit">Начать тест</button></div>
+    </form>`;
+  return `<div class="wrap">${topbar()}
+    ${storageOk ? '' : '<p class="note">Браузер не даёт сохранять данные страницы. Тест работает, но при обновлении страницы прогресс будет потерян.</p>'}
+    <section class="hero">
+      <div class="hero-lead">
+        <span class="eyebrow">Диагностика и развитие ИИ-компетенций</span>
+        <h1>Насколько глубоко вы понимаете современный ИИ</h1>
+        <p class="lead">Тест проверяет профессиональное понимание ИИ-экосистемы: модели и их устройство, работу с контекстом, агентов, генеративные инструменты, применение в бизнесе, риски и качество. После прохождения вы получите аналитику, персональный план обучения и сертификат.</p>
+        <div class="facts">
+          <div class="fact"><b>${n}</b><span>вопросов с разбором</span></div>
+          <div class="fact"><b>60 мин</b><span>на прохождение</span></div>
+          <div class="fact"><b>${DATA.areas.length}</b><span>тематических направлений</span></div>
+          <div class="fact"><b>${DATA.levels.length}</b><span>уровней сложности</span></div>
+        </div>
+      </div>
+      ${startBlock}
+    </section>
+
+    <section style="display:grid;gap:16px">
+      <h2>Что проверяет тест</h2>
+      <div class="areas">${DATA.areas.map(a => `<div class="area-card"><span class="n">${a.count} ${plural(a.count, 'вопрос', 'вопроса', 'вопросов')}</span><h3>${esc(a.name)}</h3><p>${esc(a.description)}</p></div>`).join('')}</div>
+    </section>
+
+    <section class="two">
+      <div style="display:grid;gap:12px;align-content:start">
+        <h2>Для кого</h2>
+        <p class="muted">Для тех, кто профессионально работает с ИИ: ИИ-специалисты и консультанты, предприниматели и руководители, маркетологи, продакт-менеджеры, специалисты по внедрению, создатели цифровых продуктов и контента. Тест сложнее проверки базовых навыков чата, но без формул и программирования.</p>
+        <h2 style="margin-top:12px">Правила</h2>
+        <ul class="list">
+          <li>Таймер на 60 минут запускается кнопкой «Начать тест» и не останавливается. Когда время выйдет, тест завершится сам.</li>
+          <li>Вопросы идут от простых к сложным. На одни вопросы один ответ, на другие несколько — формат указан в каждом вопросе.</li>
+          <li>Вопрос можно пропустить, отметить флагом и вернуться к нему позже. Ответ можно менять до завершения.</li>
+          <li>Ответы сохраняются локально в браузере: при обновлении страницы вы продолжите с того же места.</li>
+          <li>Правильные ответы, разбор, план развития и сертификат открываются после завершения теста.</li>
+        </ul>
+      </div>
+      <div style="display:grid;gap:12px;align-content:start">
+        <h2>Что вы получите</h2>
+        <p class="muted">Итоговый балл из 100, профессиональный уровень и оригинальное звание, персональный сертификат (PNG и PDF), подробный разбор всех 100 вопросов с источниками и индивидуальный план развития «Что мне стоит подучить» по вашим конкретным ошибкам.</p>
+        <div class="ladder" aria-label="Шкала уровней и званий">
+          ${LEVELS_TEXT.map(l => `<div><span class="mono">${l.min}–${l.max}</span><span><b>«${esc(l.title)}»</b><span class="rank-sub">${esc(l.name)}</span></span></div>`).join('')}
+        </div>
+        <p class="muted" style="font-size:.85rem">За полностью верный ответ — 1 балл. В вопросах с несколькими ответами балл начисляется, только если выбраны все верные варианты и ни одного лишнего. ${CERT_DISCLAIMER}</p>
+      </div>
+    </section>
+  </div>`;
+}
+
+function renderTest() {
+  const n = DATA.questions.length, i = S.current, q = Q(i);
+  const ans = answeredCount();
+  const sel = S.answers[i] || [];
+  const multi = q.type !== 'single';
+  const opts = S.order[i].map((orig, d) => {
+    const on = sel.includes(d);
+    return `<button class="opt ${multi ? 'multi' : 'single'}" role="${multi ? 'checkbox' : 'radio'}" aria-checked="${on}" data-act="opt" data-d="${d}">
+      <span class="key" aria-hidden="true">${on && multi ? '✓' : LETTERS[d]}</span><span>${esc(q.options[orig])}</span></button>`;
+  }).join('');
+  const cells = DATA.questions.map((_, k) => {
+    const st = statusOf(k);
+    const cls = ['cell', st, S.flagged[k] ? 'flagged' : '', k === i ? 'current' : ''].join(' ');
+    const label = `Вопрос ${k + 1}: ${({ answered: 'отвечен', skipped: 'пропущен', unseen: 'не просмотрен' })[st]}${S.flagged[k] ? ', отмечен' : ''}${k === i ? ', текущий' : ''}`;
+    return `<button class="${cls}" data-act="go" data-i="${k}" aria-label="${label}" title="${label}">${k + 1}</button>`;
+  }).join('');
+  const flaggedList = Object.keys(S.flagged).map(Number).sort((a, b) => a - b);
+  const skippedList = DATA.questions.map((_, k) => k).filter(k => statusOf(k) === 'skipped' && k !== i);
+  return `<div class="wrap" style="gap:20px">
+    ${topbar()}
+    <div class="testbar">
+      <span class="timer" id="timer" role="timer">--:--</span>
+      <div class="progress"><div class="track"><div class="fill" style="width:${(100 * ans / n).toFixed(1)}%"></div></div>
+        <small>Отвечено ${ans} из ${n} · осталось ${n - ans}</small></div>
+      <button class="btn map-toggle" data-act="map" aria-expanded="${view.mapOpen}">Все вопросы</button>
+      <button class="btn" data-act="finish-ask">Завершить тест</button>
+    </div>
+    ${storageOk ? '' : '<p class="note">Браузер не даёт сохранять данные страницы: не обновляйте её, иначе прогресс будет потерян.</p>'}
+    <div class="testgrid">
+      <section class="panel qcard" aria-labelledby="qt">
+        <div class="qmeta">
+          <span class="chip accent mono">Вопрос ${i + 1} / ${n}</span>
+          <span class="chip">${esc(areaName(q.area))}</span>
+          <span class="chip">${esc(levelName(q.level))}</span>
+          ${S.flagged[i] ? '<span class="chip" style="color:var(--warn)">⚑ Отмечен</span>' : ''}
+        </div>
+        <p class="qtext" id="qt" tabindex="-1">${esc(stripFmt(q.question))}</p>
+        <p class="qhint">${multi ? 'Выберите все верные ответы' : 'Выберите один ответ'}</p>
+        <div class="opts" role="${multi ? 'group' : 'radiogroup'}" aria-labelledby="qt">${opts}</div>
+        <div class="qnav">
+          <div class="group">
+            <button class="btn" data-act="prev" ${i === 0 ? 'disabled' : ''}>← Назад</button>
+            <button class="btn ${S.flagged[i] ? 'flag-on' : ''}" data-act="flag" aria-pressed="${!!S.flagged[i]}">⚑ ${S.flagged[i] ? 'Снять отметку' : 'Отметить'}</button>
+          </div>
+          <div class="group">
+            ${sel.length ? '' : `<button class="btn ghost" data-act="next">Пропустить</button>`}
+            ${i < n - 1 ? `<button class="btn primary" data-act="next">Далее →</button>` : `<button class="btn primary" data-act="finish-ask">Завершить тест</button>`}
+          </div>
+        </div>
+        <p class="kbd">Клавиши: <kbd>1</kbd>–<kbd>4</kbd> выбор, <kbd>←</kbd> <kbd>→</kbd> навигация, <kbd>F</kbd> отметить</p>
+      </section>
+      <aside class="map panel ${view.mapOpen ? 'open' : ''}" aria-label="Навигация по вопросам">
+        <h3>Все вопросы</h3>
+        <div class="map-grid">${cells}</div>
+        <div class="legend">
+          <span><i style="background:var(--accent-soft);border-color:var(--accent);color:var(--accent)">●</i>Отвечен</span>
+          <span><i style="background:var(--sunk);border-style:dashed;border-color:var(--fg-3)">–</i>Пропущен</span>
+          <span><i></i>Не просмотрен</span>
+          <span><i style="color:var(--warn);border:0">⚑</i>Отмечен</span>
+          <span><i style="outline:2px solid var(--fg);outline-offset:1px"></i>Текущий</span>
+        </div>
+        ${flaggedList.length ? `<div style="display:grid;gap:6px"><span class="eyebrow">Отмеченные</span><div class="concepts">${flaggedList.map(k => `<button class="chip" style="border:0;cursor:pointer" data-act="go" data-i="${k}">№${k + 1}</button>`).join('')}</div></div>` : ''}
+        ${skippedList.length ? `<div style="display:grid;gap:6px"><span class="eyebrow">Пропущенные</span><div class="concepts">${skippedList.slice(0, 30).map(k => `<button class="chip" style="border:0;cursor:pointer" data-act="go" data-i="${k}">№${k + 1}</button>`).join('')}${skippedList.length > 30 ? `<span class="chip">ещё ${skippedList.length - 30}</span>` : ''}</div></div>` : ''}
+      </aside>
+    </div>
+  </div>`;
+}
+
+/* ---------- charts ---------- */
+function radarSvg(byArea) {
+  const W = 420, H = 360, cx = W / 2, cy = H / 2 + 4, R = 118, n = byArea.length;
+  const ang = k => -Math.PI / 2 + (2 * Math.PI * k) / n;
+  const pt = (k, r) => [cx + r * Math.cos(ang(k)), cy + r * Math.sin(ang(k))];
+  let g = '';
+  [25, 50, 75, 100].forEach(p => {
+    const pts = byArea.map((_, k) => pt(k, R * p / 100).map(v => v.toFixed(1)).join(',')).join(' ');
+    g += `<polygon points="${pts}" fill="none" stroke="var(--line)" stroke-width="1"/>`;
+    const [lx, ly] = pt(0, R * p / 100);
+    g += `<text x="${lx + 4}" y="${ly + 3}" font-size="10" fill="var(--fg-3)" font-family="var(--font-mono)">${p}%</text>`;
+  });
+  byArea.forEach((_, k) => { const [x, y] = pt(k, R); g += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--line)" stroke-width="1"/>`; });
+  const poly = byArea.map((a, k) => pt(k, R * Math.max(a.pct, 2) / 100).map(v => v.toFixed(1)).join(',')).join(' ');
+  g += `<polygon points="${poly}" fill="var(--accent)" fill-opacity=".16" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>`;
+  byArea.forEach((a, k) => {
+    const [x, y] = pt(k, R * Math.max(a.pct, 2) / 100);
+    g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2" data-tip="${esc(areaName(a.id))}: ${a.pct}% (${a.correct} из ${a.total})"/>`;
+    g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14" fill="transparent" data-tip="${esc(areaName(a.id))}: ${a.pct}% (${a.correct} из ${a.total})"/>`;
+    const [tx, ty] = pt(k, R + 26);
+    const anchor = Math.abs(tx - cx) < 8 ? 'middle' : tx > cx ? 'start' : 'end';
+    g += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}" font-size="11.5" fill="var(--fg-2)" dominant-baseline="middle">${esc(areaShort(a.id))}</text>`;
+    g += `<text x="${tx.toFixed(1)}" y="${(ty + 14).toFixed(1)}" text-anchor="${anchor}" font-size="11" fill="var(--fg)" font-family="var(--font-mono)" dominant-baseline="middle">${a.pct}%</text>`;
+  });
+  return `<svg viewBox="-68 -6 ${W + 136} ${H + 20}" role="img" aria-label="Радарная диаграмма результатов по направлениям">${g}</svg>`;
+}
+function barRows(rows, labelFn) {
+  return `<div class="bars">${rows.map(r => {
+    const cls = r.pct < 50 ? 'weak' : r.pct < 70 ? 'mid' : '';
+    const tag = r.pct < 50 ? '<span class="tag bad">▼ слабое</span>' : r.pct >= 80 ? '<span class="tag good">▲ сильное</span>' : '';
+    return `<div class="bar-row" data-tip="${esc(labelFn(r))}: ${r.correct} из ${r.total} верно (${r.pct}%)">
+      <span class="lbl">${esc(labelFn(r))} ${tag}</span>
+      <div class="bar-track" aria-hidden="true"><div class="bar-fill ${cls}" style="width:${Math.max(r.pct, 1)}%"></div></div>
+      <span class="val">${r.pct}%</span></div>`;
+  }).join('')}</div>`;
+}
+
+function renderDevelopmentPlanSection(R, plan) {
+  if (!plan.items.length) {
+    return `<section id="dev-plan" class="panel plan-wrap">
+      <div class="plan-head">
+        <div style="display:grid;gap:4px"><span class="eyebrow">Персональный план развития</span><h2>Что мне стоит подучить</h2></div>
+      </div>
+      <p class="muted">Вы ответили верно на все ${R.n} вопросов без единого пропуска — закрытых пробелов в рамках этого теста нет! Чтобы поддерживать форму, следите за обновлениями спецификаций MCP, новыми поколениями моделей, практиками Harness Engineering и регуляторными изменениями (EU AI Act, C2PA).</p>
+    </section>`;
+  }
+
+  const critCnt = plan.items.filter(x => x.priority === 'critical').length;
+  const highCnt = plan.items.filter(x => x.priority === 'high').length;
+  const shown = view.planArea === '0' ? plan.items : plan.items.filter(x => x.module.area === Number(view.planArea));
+  const areaOpts = DATA.areas
+    .filter(a => plan.items.some(x => x.module.area === a.id))
+    .map(a => `<option value="${a.id}" ${view.planArea === String(a.id) ? 'selected' : ''}>${esc(a.name)}</option>`).join('');
+
+  const cards = shown.map((item, idx) => {
+    const m = item.module;
+    const qLinks = item.missed.map(q =>
+      `<button class="qjump" data-act="jump-q" data-q="${q.n}" title="Перейти к разбору вопроса №${q.n}">№${q.n} ${q.answered ? '✕' : '–'}</button>`
+    ).join('');
+
+    return `<article class="plan-card prio-${item.priority}">
+      <div class="plan-card-head">
+        <div style="display:grid;gap:6px">
+          <div class="plan-card-meta">
+            <span class="tag ${item.priorityTag}">${item.priorityLabel}</span>
+            <span class="chip">${esc(areaName(m.area))}</span>
+            <span class="chip mono">${item.missed.length} из ${item.totalInModule} ${plural(item.missed.length, 'вопрос', 'вопроса', 'вопросов')} с пробелом</span>
+          </div>
+          <h3>${idx + 1}. ${esc(m.title)}</h3>
+        </div>
+        <div class="plan-qlinks" aria-label="Вопросы с ошибками и пропусками">
+          <span class="muted" style="font-size:.8rem">Разбор:</span>${qLinks}
+        </div>
+      </div>
+
+      <p class="muted" style="font-size:.94rem">${esc(m.knowledge)}</p>
+
+      <div class="plan-grid">
+        <div class="plan-block">
+          <h4>Какие знания и компетенции подтянуть (по вашим ошибкам)</h4>
+          <ul class="plan-gaps">
+            ${item.missed.map(q => `<li><b>Вопрос №${q.n} (ур. ${q.level}, ${q.answered ? 'ошибка' : 'пропуск'}): ${esc(q.competency)}</b><span>${esc(q.action)}</span></li>`).join('')}
+          </ul>
+        </div>
+        <div style="display:grid;gap:16px;align-content:start">
+          <div class="plan-block">
+            <h4>ИИ-технологии, модели, инструменты и концепции</h4>
+            <div class="concepts">${item.technologies.map(t => `<span class="chip accent">${esc(t)}</span>`).join('')}</div>
+          </div>
+          <div class="plan-block">
+            <h4>Какие практические навыки развивать</h4>
+            <ul class="list">${(m.skills || []).map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="plan-grid">
+        <div class="plan-block">
+          <h4>Рекомендуемые статьи, документация и ресурсы</h4>
+          <ul class="res-list">
+            ${item.resources.map(r => `<li><span class="res-type">${esc(r.type || 'Материал')}</span><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a></li>`).join('')}
+          </ul>
+        </div>
+        <div class="practice-box">
+          <h4>Практические задачи для закрепления</h4>
+          <ol>${(m.practices || []).map(p => `<li>${esc(p)}</li>`).join('')}</ol>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+
+  return `<section id="dev-plan" class="panel plan-wrap">
+    <div class="plan-head">
+      <div style="display:grid;gap:4px">
+        <span class="eyebrow">Персональный план развития · сформирован по вашим конкретным ошибкам и пропускам</span>
+        <h2>Что мне стоит подучить</h2>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <label class="muted" for="plan-area" style="font-size:.85rem">Фильтр по направлению:</label>
+        <select id="plan-area" data-act="plan-area"><option value="0">Все темы плана (${plan.items.length})</option>${areaOpts}</select>
+      </div>
+    </div>
+
+    <div class="plan-summary">
+      <div class="plan-kpi"><b>${plan.totalMissed}</b><span>${plural(plan.totalMissed, 'вопрос требует', 'вопроса требуют', 'вопросов требуют')} разбора (${R.wrong} неверно, ${R.skipped} пропущено)</span></div>
+      <div class="plan-kpi"><b>${plan.items.length}</b><span>${plural(plan.items.length, 'компетенция', 'компетенции', 'компетенций')} в персональном плане</span></div>
+      <div class="plan-kpi"><b>${critCnt + highCnt}</b><span>приоритетных тем (${critCnt} критических, ${highCnt} высоких)</span></div>
+    </div>
+
+    <div class="plan-cards">${cards}</div>
+  </section>`;
+}
+
+function renderResults() {
+  const R = computeResult();
+  const L = levelFor(R.score);
+  const plan = buildDevelopmentPlan(R);
+  const sortedAreas = R.byArea.slice().sort((a, b) => b.pct - a.pct);
+  const best = sortedAreas[0], worst = sortedAreas[sortedAreas.length - 1];
+  const pct = x => (100 * x / R.n).toFixed(1);
+  return `<div class="wrap">
+    ${topbar()}
+    ${postTestNav(R, plan)}
+    ${S.auto ? '<p class="note">Время вышло: тест завершён автоматически. Засчитаны ответы, сохранённые к этому моменту.</p>' : ''}
+
+    <section class="score-head panel">
+      <div class="score-big">${R.score}<small> / 100</small></div>
+      <div style="display:grid;gap:8px">
+        <span class="eyebrow">${esc(displayName())} · ${esc(fmtDateRu(S.finishedAt))}</span>
+        <div class="level-name">${esc(L.name)}</div>
+        <p class="muted" style="max-width:72ch">${esc(L.text)}</p>
+        <div class="rank-box">
+          <span class="eyebrow" style="color:var(--accent)">Ваш ИИ-титул</span>
+          <div class="rank-badge"><span>${L.emoji}</span><span>«${esc(L.title)}»</span></div>
+          <p class="rank-humor">${esc(L.humor)}</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="stat"><b>${R.score}%</b><span>правильных ответов</span></div>
+      <div class="stat"><b>${R.correct}</b><span><i class="sw" style="background:var(--good)"></i>верно</span></div>
+      <div class="stat"><b>${R.wrong}</b><span><i class="sw" style="background:var(--bad)"></i>неверно</span></div>
+      <div class="stat"><b>${R.skipped}</b><span><i class="sw" style="background:var(--fg-3)"></i>пропущено</span></div>
+      <div class="stat"><b class="mono" style="font-size:1.15rem">${fmtDuration(R.elapsed)}</b><span>время прохождения</span></div>
+    </div>
+
+    <section id="certificate" class="panel cert-panel">
+      <div class="cert-head">
+        <div style="display:grid;gap:4px">
+          <span class="eyebrow">Персональный сертификат</span>
+          <h2>Поделитесь результатом с коллегами</h2>
+        </div>
+        <div class="cert-controls">
+          <div class="cert-name-box">
+            <label for="cert-name">Имя и фамилия на сертификате</label>
+            <input class="field" id="cert-name" maxlength="80" value="${esc(S.name || '')}" placeholder="Введите имя для сертификата" data-act="cert-name">
+          </div>
+          <button class="btn primary" data-act="dl-png">Скачать PNG</button>
+          <button class="btn" data-act="dl-pdf">Скачать PDF</button>
+        </div>
+      </div>
+      <div class="cert-stage">
+        <canvas id="cert-canvas" width="1600" height="1130" role="img" aria-label="Персональный сертификат AI Competency Assessment"></canvas>
+      </div>
+      <p class="cert-disclaimer">${CERT_DISCLAIMER}</p>
+    </section>
+
+    <section class="panel chart-box">
+      <h3>Соотношение ответов</h3>
+      <div class="split" role="img" aria-label="Верно ${R.correct}, неверно ${R.wrong}, пропущено ${R.skipped}">
+        ${R.correct ? `<div style="width:${pct(R.correct)}%;background:var(--good)" data-tip="Верно: ${R.correct}"></div>` : ''}
+        ${R.wrong ? `<div style="width:${pct(R.wrong)}%;background:var(--bad)" data-tip="Неверно: ${R.wrong}"></div>` : ''}
+        ${R.skipped ? `<div style="width:${pct(R.skipped)}%;background:var(--fg-3)" data-tip="Пропущено: ${R.skipped}"></div>` : ''}
+      </div>
+      <div class="split-legend"><span><i class="sw" style="background:var(--good)"></i>Верно ${R.correct}</span><span><i class="sw" style="background:var(--bad)"></i>Неверно ${R.wrong}</span><span><i class="sw" style="background:var(--fg-3)"></i>Пропущено ${R.skipped}</span></div>
+    </section>
+
+    <section class="charts">
+      <div class="panel chart-box"><h3>Профиль компетенций</h3><p class="muted" style="font-size:.85rem">Доля верных ответов по направлению: направления содержат разное число вопросов, поэтому сравниваются проценты.</p>${radarSvg(R.byArea)}</div>
+      <div class="panel chart-box"><h3>По направлениям</h3>${barRows(R.byArea, r => areaName(r.id))}
+        <h3 style="margin-top:12px">По уровням сложности</h3>${barRows(R.byLevel, r => levelName(r.id))}</div>
+    </section>
+
+    <section class="two">
+      <div class="panel" style="display:grid;gap:12px;align-content:start">
+        <h3>Аналитическая сводка</h3>
+        <ul class="list">
+          <li><b>Сильнее всего:</b> ${esc(areaName(best.id))} (${best.pct}%).${plan.strong.length > 1 ? ` Также уверенно: ${plan.strong.slice(1).map(a => esc(areaName(a.id))).join(', ')}.` : ''}</li>
+          <li><b>Основная зона роста:</b> ${esc(areaName(worst.id))} (${worst.pct}%).</li>
+          <li><b>Уровни сложности с затруднениями:</b> ${plan.hardLevels.length ? plan.hardLevels.map(l => `${esc(levelName(l.id))} (${l.pct}%)`).join(', ') : 'нет — на каждом уровне не меньше половины верных ответов'}.</li>
+          <li><b>Пропущено вопросов:</b> ${R.skipped}${R.skipped ? ' — они тоже включены в ваш персональный план развития ниже.' : '.'}</li>
+        </ul>
+      </div>
+      <div class="panel" style="display:grid;gap:12px;align-content:start">
+        <h3>Чаще всего ошибки встречались в темах</h3>
+        ${plan.topConcepts.length ? `<div class="concepts">${plan.topConcepts.map(c => `<span class="chip" title="Вопросы ${c.qs.join(', ')}">${esc(c.c)}<b>×${c.n}</b></span>`).join('')}</div>
+        <p class="muted" style="font-size:.85rem">Число рядом с темой показывает, в скольких вопросах по ней был неверный или пропущенный ответ. Наведите на тему, чтобы увидеть номера вопросов.</p>` : '<p class="muted">Ошибок нет.</p>'}
+      </div>
+    </section>
+
+    ${renderDevelopmentPlanSection(R, plan)}
+
+    <div class="actions">
+      <button class="btn primary" data-act="to-review">Подробный разбор всех 100 вопросов</button>
+      ${R.wrong + R.skipped > 0 ? `<button class="btn" data-act="to-review-wrong">Разобрать только ошибки (${R.wrong})</button>` : ''}
+      <button class="btn" data-act="copy">Скопировать результаты и план</button>
+      <button class="btn" data-act="retake-ask">Пройти заново</button>
+    </div>
+    <p class="muted" style="font-size:.82rem">Результаты хранятся только в этом браузере и никуда не отправляются. ${CERT_DISCLAIMER} Ключ ответов загружается в браузер вместе с тестом, поэтому тест рассчитан на честное самостоятельное прохождение.</p>
+  </div>`;
+}
+
+function renderReview() {
+  const R = computeResult();
+  const plan = buildDevelopmentPlan(R);
+  const items = R.per.filter(p => {
+    if (view.filter === 'correct' && !p.correct) return false;
+    if (view.filter === 'wrong' && (p.correct || !p.answered)) return false;
+    if (view.filter === 'skipped' && p.answered) return false;
+    if (view.area !== '0' && p.area !== Number(view.area)) return false;
+    if (view.level !== '0' && p.level !== Number(view.level)) return false;
+    return true;
+  });
+  const segBtn = (k, label, cnt) => `<button data-act="filter" data-f="${k}" aria-pressed="${view.filter === k}">${label} <span class="mono">${cnt}</span></button>`;
+  const hasActiveFilter = view.filter !== 'all' || view.area !== '0' || view.level !== '0';
+
+  const list = items.map(p => {
+    const q = Q(p.i);
+    const chosen = new Set((S.answers[p.i] || []).map(d => S.order[p.i][d]));
+    const key = new Set(q.correct);
+    const status = p.correct ? '<span class="tag good">✓ Верно</span>' : p.answered ? '<span class="tag bad">✕ Неверно</span>' : '<span class="tag warn">– Пропущен</span>';
+    const rows = S.order[p.i].map((orig, d) => {
+      const isKey = key.has(orig), picked = chosen.has(orig);
+      const cls = isKey ? 'is-correct' : picked ? 'is-wrong' : '';
+      const note = isKey && picked ? 'ваш ответ · верный' : isKey ? 'верный ответ' : picked ? 'ваш ответ · ошибка' : '';
+      return `<li class="${cls}"><span class="mk">${LETTERS[d]}</span><span>${esc(q.options[orig])}</span><span class="note-s">${note}</span></li>`;
+    }).join('');
+
+    const src = (q.source && q.source.url)
+      ? { title: q.source.title || q.source.url, url: q.source.url, supports: q.source.supports, label: 'Источник' }
+      : (q.study && q.study.resource && q.study.resource.url)
+        ? { title: q.study.resource.title, url: q.study.resource.url, supports: '', label: 'Рекомендуемый материал' }
+        : null;
+
+    return `<article class="rv ${view.focusQ === q.n ? 'highlight' : ''}" id="rv-q-${q.n}">
+      <div class="rv-head">
+        <span class="chip accent mono">№${q.n}</span>${status}
+        <span class="chip">${esc(areaName(q.area))}</span>
+        <span class="chip">${esc(levelName(q.level))}</span>
+        <span class="chip">${q.type === 'single' ? 'один ответ' : 'несколько ответов'}</span>
+      </div>
+      <p style="font-weight:500;max-width:78ch;white-space:pre-line">${esc(stripFmt(q.question))}</p>
+      <ul class="rv-opts">${rows}</ul>
+      <div class="expl">
+        <span class="expl-title">Подробный разбор (почему верный ответ правильный и почему остальные не подходят):</span>
+        <span>${esc(q.explanation)}</span>
+        ${q.study && q.study.competency ? `<div style="font-size:.86rem"><b>Проверяемая компетенция:</b> ${esc(q.study.competency)}</div>` : ''}
+        ${q.concepts && q.concepts.length ? `<div class="concepts">${q.concepts.map(c => `<span class="chip">${esc(c)}</span>`).join('')}</div>` : ''}
+        ${src ? `<div class="expl-src"><span>${src.label}: <a href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">${esc(src.title)}</a></span>${src.supports ? `<span class="muted" style="font-size:.82rem">${esc(src.supports)}</span>` : ''}</div>` : ''}
+      </div>
+    </article>`;
+  }).join('');
+
+  return `<div class="wrap" style="gap:20px">
+    ${topbar()}
+    ${postTestNav(R, plan)}
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+      <div style="display:grid;gap:4px">
+        <span class="eyebrow">Подробный разбор ответов · показано ${items.length} из ${R.n}</span>
+        <h2>${esc(displayName())}: ${R.score} из 100 — «${esc(levelFor(R.score).title)}»</h2>
+      </div>
+      <button class="btn" data-act="to-results">← К результатам и плану</button>
+    </div>
+    <div class="filters">
+      <div class="seg" role="group" aria-label="Фильтр по результату">
+        ${segBtn('all', 'Все', R.n)}${segBtn('correct', 'Верные', R.correct)}${segBtn('wrong', 'Неверные', R.wrong)}${segBtn('skipped', 'Пропущенные', R.skipped)}
+      </div>
+      <label class="muted" for="f-area" style="font-size:.85rem">Направление</label>
+      <select id="f-area" data-act="farea"><option value="0">Все направления</option>${DATA.areas.map(a => `<option value="${a.id}" ${view.area === String(a.id) ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}</select>
+      <label class="muted" for="f-level" style="font-size:.85rem">Сложность</label>
+      <select id="f-level" data-act="flevel"><option value="0">Все уровни</option>${DATA.levels.map(l => `<option value="${l.id}" ${view.level === String(l.id) ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}</select>
+      ${hasActiveFilter ? '<button class="btn sm ghost" data-act="reset-filters">Сбросить фильтры</button>' : ''}
+    </div>
+    <section>${list || '<p class="empty">Под выбранные фильтры вопросов нет.</p>'}</section>
+  </div>`;
+}
+
+function resultText() {
+  const R = computeResult(), L = levelFor(R.score), plan = buildDevelopmentPlan(R);
+  const lines = [
+    `AI Competency Assessment — ${displayName()}`,
+    `Дата: ${fmtDateRu(S.finishedAt)}`,
+    `Итог: ${R.score} из 100 — ${L.name}`,
+    `Звание: «${L.title}»`,
+    `Верно ${R.correct}, неверно ${R.wrong}, пропущено ${R.skipped}; время ${fmtDuration(R.elapsed)}`,
+    '', 'По направлениям:',
+    ...R.byArea.map(a => `- ${areaName(a.id)}: ${a.pct}% (${a.correct}/${a.total})`),
+    '', 'По уровням сложности:',
+    ...R.byLevel.map(l => `- ${levelName(l.id)}: ${l.pct}% (${l.correct}/${l.total})`)
+  ];
+  if (plan.items.length) {
+    lines.push('', 'Персональный план развития (приоритетные темы по ошибкам):');
+    plan.items.slice(0, 6).forEach((it, idx) => {
+      lines.push(`${idx + 1}. [${it.priorityLabel}] ${it.module.title} (вопросы: ${it.missed.map(q => '№' + q.n).join(', ')})`);
+    });
+  }
+  lines.push('', CERT_DISCLAIMER);
+  return lines.join('\n');
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-act]');
+  if (!t) return;
+  if (t.dataset.act === 'modal-close' && e.target.closest('[data-stop]') && !e.target.closest('button')) return;
+  switch (t.dataset.act) {
+    case 'theme': cycleTheme(); break;
+    case 'resume': view.screen = 'test'; render(); startTick(); break;
+    case 'to-results': view.screen = 'results'; view.focusQ = null; render(); window.scrollTo(0, 0); break;
+    case 'to-plan':
+      if (view.screen !== 'results') { view.screen = 'results'; render(); }
+      setTimeout(() => { const el = document.getElementById('dev-plan'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30);
+      break;
+    case 'to-review': view.screen = 'review'; view.focusQ = null; render(); window.scrollTo(0, 0); break;
+    case 'to-review-wrong': view.screen = 'review'; view.filter = 'wrong'; view.area = '0'; view.level = '0'; view.focusQ = null; render(); window.scrollTo(0, 0); break;
+    case 'jump-q':
+      view.screen = 'review'; view.filter = 'all'; view.area = '0'; view.level = '0'; view.focusQ = Number(t.dataset.q);
+      render();
+      break;
+    case 'reset-filters': view.filter = 'all'; view.area = '0'; view.level = '0'; view.focusQ = null; render(); break;
+    case 'retake-ask': view.modal = 'retake'; renderModal(); break;
+    case 'retake-confirm': view.modal = null; retake(); break;
+    case 'opt': toggleOption(Number(t.dataset.d)); break;
+    case 'prev': goTo(S.current - 1); break;
+    case 'next': if (S.current < DATA.questions.length - 1) goTo(S.current + 1); break;
+    case 'go': goTo(Number(t.dataset.i)); break;
+    case 'flag': toggleFlag(); break;
+    case 'map': view.mapOpen = !view.mapOpen; render(); break;
+    case 'finish-ask': view.modal = 'finish'; renderModal(); break;
+    case 'finish-confirm': finishTest(false); break;
+    case 'modal-close': view.modal = null; renderModal(); break;
+    case 'filter': view.filter = t.dataset.f; view.focusQ = null; render(); break;
+    case 'dl-png': downloadCertificate('png'); break;
+    case 'dl-pdf': downloadCertificate('pdf'); break;
+    case 'copy': {
+      const txt = resultText();
+      const done = () => showToast('Результаты и план скопированы. Их можно вставить в письмо или документ.');
+      try { navigator.clipboard.writeText(txt).then(done, () => fallbackCopy(txt)); }
+      catch { fallbackCopy(txt); }
+      break;
+    }
+  }
+});
+function fallbackCopy(txt) {
+  view.modal = null;
+  let el = document.getElementById('modal');
+  if (!el) { el = document.createElement('div'); el.id = 'modal'; document.body.appendChild(el); }
+  el.innerHTML = `<div class="modal-back"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="ct"><h2 id="ct">Скопируйте результаты</h2>
+    <p class="muted">Браузер не разрешил копирование автоматически. Текст уже выделен: нажмите Ctrl+C (или ⌘C).</p>
+    <textarea id="copy-area" rows="10" style="width:100%;font:inherit;font-size:.85rem;background:var(--sunk);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px">${esc(txt)}</textarea>
+    <div class="row"><button class="btn primary" data-act="modal-close">Готово</button></div></div></div>`;
+  const ta = document.getElementById('copy-area'); ta.focus(); ta.select();
+}
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.act === 'farea') { view.area = t.value; view.focusQ = null; render(); }
+  if (t.dataset.act === 'flevel') { view.level = t.value; view.focusQ = null; render(); }
+  if (t.dataset.act === 'plan-area') { view.planArea = t.value; render(); }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.act === 'cert-name' && S && S.finishedAt) {
+    S.name = (t.value || '').slice(0, 80);
+    save();
+    renderCertificatePreview();
+    const eb = document.querySelector('.score-head .eyebrow');
+    if (eb) eb.textContent = `${displayName()} · ${fmtDateRu(S.finishedAt)}`;
+  }
+});
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'start-form') return;
+  e.preventDefault();
+  const name = (document.getElementById('name').value || '').trim();
+  startTest(name.slice(0, 80));
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && view.modal) { view.modal = null; renderModal(); return; }
+  if (view.screen !== 'test' || view.modal || !S || S.finishedAt) return;
+  if (e.target.closest('input, textarea, select')) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (['1', '2', '3', '4'].includes(k)) { toggleOption(Number(k) - 1); e.preventDefault(); }
+  else if (['a', 'b', 'c', 'd'].includes(k) && e.target === document.body) { toggleOption('abcd'.indexOf(k)); e.preventDefault(); }
+  else if (k === 'arrowright') { if (S.current < DATA.questions.length - 1) goTo(S.current + 1); e.preventDefault(); }
+  else if (k === 'arrowleft') { goTo(S.current - 1); e.preventDefault(); }
+  else if (k === 'f' || k === 'а') { toggleFlag(); e.preventDefault(); }
+});
+let tipEl = null;
+document.addEventListener('mouseover', e => {
+  const t = e.target.closest('[data-tip]');
+  if (!t) { if (tipEl) tipEl.hidden = true; return; }
+  if (!tipEl) { tipEl = document.createElement('div'); tipEl.className = 'tip'; document.body.appendChild(tipEl); }
+  tipEl.textContent = t.getAttribute('data-tip'); tipEl.hidden = false;
+});
+document.addEventListener('mousemove', e => {
+  if (tipEl && !tipEl.hidden) { tipEl.style.left = Math.min(e.clientX + 12, innerWidth - 250) + 'px'; tipEl.style.top = (e.clientY + 14) + 'px'; }
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden && view.screen === 'test') onTick(); });
+
+/* ---------- boot ---------- */
+applyTheme(getTheme());
+fetch('questions.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  DATA = d;
+  S = load();
+  if (S && (S.v !== 1 || S.dataVersion !== DATA.version || !Array.isArray(S.order) || S.order.length !== DATA.questions.length)) clearState();
+  if (S && !S.finishedAt && Date.now() >= S.deadline) {
+    S.finishedAt = S.deadline; S.auto = true; save();
+  }
+  if (S && S.finishedAt) view.screen = 'results';
+  else if (S) { view.screen = 'test'; startTick(); }
+  render();
+}).catch(() => {
+  $app.innerHTML = '<div class="wrap"><p class="note">Не удалось загрузить вопросы теста. Обновите страницу.</p></div>';
+});
+})();
+</script>
+
+</body>
+</html>
