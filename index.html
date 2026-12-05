@@ -190,11 +190,8 @@ button { font: inherit; color: inherit }
 .ring { width: 46px; height: 46px; transform: rotate(-90deg); flex: none }
 .ring circle { fill: none; stroke-width: 4 }
 .ring .bgc { stroke: var(--line-strong) }
-.ring .fgc { stroke: url(#tg); stroke-linecap: round; transition: stroke-dashoffset 1s linear, stroke .3s }
+.ring .fgc { stroke: url(#tg); stroke-linecap: round; transition: stroke-dashoffset .4s cubic-bezier(.2,.7,.2,1) }
 .timer { font-family: var(--font-mono); font-size: 1.2rem; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -.02em }
-.timer-wrap.low .timer { color: var(--warn) } .timer-wrap.low .fgc { stroke: var(--warn) }
-.timer-wrap.crit .timer { color: var(--bad) } .timer-wrap.crit .fgc { stroke: var(--bad) } .timer-wrap.crit .ring { animation: beat 1s ease-in-out infinite }
-@keyframes beat { 50% { transform: rotate(-90deg) scale(1.08) } }
 .timer-wrap small { display: block; font-size: .72rem; color: var(--fg-3); line-height: 1 }
 .progress { flex: 1 1 200px; min-width: 0; display: grid; gap: 6px }
 .progress .track { height: 8px; background: var(--sunk); border-radius: 99px; overflow: hidden; border: 1px solid var(--line) }
@@ -486,8 +483,6 @@ select option { background: var(--surface-solid); color: var(--fg) }
 'use strict';
 const STORE_KEY = 'aica.state.v1';
 const THEME_KEY = 'aica.theme.v2';
-const DURATION_MS = 60 * 60 * 1000;
-const WARN_AT = [15, 5, 1];
 const CERT_DISCLAIMER = 'Сертификат подтверждает прохождение диагностического теста и не является официальной профессиональной сертификацией.';
 
 const LEVELS_TEXT = [
@@ -609,13 +604,15 @@ const levelName = id => (DATA.levels.find(l => l.id === id) || {}).name || '';
 const displayName = () => (S && S.name && S.name.trim()) ? S.name.trim() : 'Участник теста';
 function fmtTime(ms) {
   const t = Math.max(0, Math.round(ms / 1000));
-  const m = Math.floor(t / 60), s = t % 60;
-  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
+  const mm = String(m).padStart(2, '0'), ss = String(s).padStart(2, '0');
+  return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
 }
 function fmtDuration(ms) {
   const t = Math.max(0, Math.round(ms / 1000));
-  const m = Math.floor(t / 60), s = t % 60;
-  return m + ' мин ' + String(s).padStart(2, '0') + ' с';
+  const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
+  const ss = String(s).padStart(2, '0');
+  return h > 0 ? `${h} ч ${String(m).padStart(2, '0')} мин ${ss} с` : `${m} мин ${ss} с`;
 }
 function fmtDateRu(ts) {
   try {
@@ -664,7 +661,7 @@ function computeResult() {
     return { id: l.id, total: xs.length, correct: c, pct: xs.length ? Math.round(100 * c / xs.length) : 0 };
   });
   const score = Math.round(100 * correct / n);
-  return { n, correct, wrong, skipped, score, byArea, byLevel, per, elapsed: Math.min(DURATION_MS, (S.finishedAt || Date.now()) - S.startedAt) };
+  return { n, correct, wrong, skipped, score, byArea, byLevel, per, elapsed: Math.max(0, (S.finishedAt || Date.now()) - S.startedAt) };
 }
 function levelFor(score) { return LEVELS_TEXT.find(l => score >= l.min && score <= l.max) || LEVELS_TEXT[0]; }
 
@@ -773,19 +770,18 @@ function buildDevelopmentPlan(R) {
 function startTest(name) {
   const now = Date.now();
   S = {
-    v: 1, dataVersion: DATA.version, name: name.trim(), startedAt: now, deadline: now + DURATION_MS, finishedAt: null,
+    v: 1, dataVersion: DATA.version, name: name.trim(), startedAt: now, finishedAt: null,
     order: DATA.questions.map(() => shuffle([0, 1, 2, 3])),
-    answers: {}, visited: {}, flagged: {}, current: 0, warned: {}
+    answers: {}, visited: {}, flagged: {}, current: 0
   };
   S.visited[0] = true;
   save();
   view.screen = 'test';
   render(); startTick();
 }
-function finishTest(auto) {
+function finishTest() {
   if (!S || S.finishedAt) return;
-  S.finishedAt = Math.min(Date.now(), S.deadline);
-  S.auto = !!auto;
+  S.finishedAt = Date.now();
   save(); stopTick();
   view.modal = null; view.screen = 'results'; view.planArea = '0';
   window.scrollTo(0, 0);
@@ -830,22 +826,16 @@ function startTick() { stopTick(); tick = setInterval(onTick, 1000); onTick(); }
 function stopTick() { if (tick) clearInterval(tick); tick = null; }
 function onTick() {
   if (!S || S.finishedAt) { stopTick(); return; }
-  const left = S.deadline - Date.now();
-  if (left <= 0) { finishTest(true); showToast('Время вышло. Тест завершён, ответы сохранены.'); return; }
-  for (const m of WARN_AT) {
-    if (left <= m * 60000 && !S.warned[m]) {
-      S.warned[m] = true; save();
-      showToast(m === 1 ? 'Осталась 1 минута. Тест завершится автоматически.' : `Осталось ${m} ${plural(m, 'минута', 'минуты', 'минут')}.`);
-    }
-  }
+  const elapsed = Math.max(0, Date.now() - S.startedAt);
   const el = document.getElementById('timer');
   if (el) {
-    el.textContent = fmtTime(left);
-    el.setAttribute('aria-label', 'Осталось ' + fmtTime(left));
-    const w = document.getElementById('timer-wrap');
-    if (w) w.className = 'timer-wrap' + (left <= 60000 ? ' crit' : left <= 5 * 60000 ? ' low' : '');
+    const formatted = fmtTime(elapsed);
+    el.textContent = formatted;
+    el.setAttribute('aria-label', 'Затрачено ' + formatted);
     const ring = document.getElementById('timer-ring');
-    if (ring) ring.style.strokeDashoffset = (TIMER_C * (1 - left / DURATION_MS)).toFixed(2);
+    if (ring && DATA && DATA.questions.length) {
+      ring.style.strokeDashoffset = (TIMER_C * (1 - answeredCount() / DATA.questions.length)).toFixed(2);
+    }
   }
 }
 
@@ -1223,7 +1213,7 @@ function renderModal() {
       <h2 id="mt">Завершить тест?</h2>
       <p>${left ? `Без ответа ${left} ${plural(left, 'вопрос', 'вопроса', 'вопросов')} из ${n}. Они будут засчитаны как пропущенные.` : 'Вы ответили на все вопросы.'}
       ${flagged ? ` Отмечено для повторного просмотра: ${flagged}.` : ''}</p>
-      <p class="muted">После завершения ответы изменить нельзя. Осталось времени: <span class="mono">${fmtTime(S.deadline - Date.now())}</span>.</p>
+      <p class="muted">После завершения ответы изменить нельзя. Затрачено времени: <span class="mono">${fmtTime(Math.max(0, Date.now() - S.startedAt))}</span>.</p>
       <div class="row"><button class="btn" data-act="modal-close" id="m-cancel">Вернуться к тесту</button><button class="btn primary" data-act="finish-confirm" id="m-ok">Завершить</button></div>
     </div></div>`;
     setTimeout(() => { const b = document.getElementById('m-cancel'); if (b) b.focus(); }, 0);
@@ -1239,13 +1229,13 @@ function renderModal() {
 
 function renderHome() {
   const n = DATA.questions.length;
-  const resume = S && !S.finishedAt && S.deadline > Date.now();
+  const resume = S && !S.finishedAt;
   const done = S && S.finishedAt;
   const startBlock = resume ? `
     <div class="start panel rise d3">
       <span class="eyebrow">Тест в процессе</span>
       <h3>У вас есть незавершённый тест</h3>
-      <p class="muted">${esc(displayName())}, отвечено ${answeredCount()} из ${n}. Таймер продолжает идти: осталось <span class="mono">${fmtTime(S.deadline - Date.now())}</span>.</p>
+      <p class="muted">${esc(displayName())}, отвечено ${answeredCount()} из ${n}. Затрачено времени: <span class="mono">${fmtTime(Math.max(0, Date.now() - S.startedAt))}</span>.</p>
       <div class="row"><button class="btn primary" data-act="resume">Продолжить тест <span class="arr">→</span></button><button class="btn" data-act="retake-ask">Начать заново</button></div>
     </div>` : done ? `
     <div class="start panel rise d3">
@@ -1264,7 +1254,7 @@ function renderHome() {
     </form>`;
   const sample = [86, 64, 74, 58, 80, 52];
   const RULES = [
-    'Таймер на 60 минут запускается кнопкой «Начать тест» и не останавливается. Когда время выйдет, тест завершится сам.',
+    'Ограничения по времени нет — проходите тест в удобном темпе. Секундомер запускается кнопкой «Начать тест» и показывает затраченное время.',
     'Вопросы идут от простых к сложным. На одни вопросы один ответ, на другие несколько — формат указан в каждом вопросе.',
     'Вопрос можно пропустить, отметить флагом и вернуться к нему позже. Ответ можно менять до завершения.',
     'Ответы сохраняются локально в браузере: при обновлении страницы вы продолжите с того же места.',
@@ -1291,7 +1281,7 @@ function renderHome() {
 
     <div class="facts rise d5">
       <div class="fact"><b class="grad-text">${n}</b><span>вопросов с подробным разбором</span></div>
-      <div class="fact"><b>60<span style="font-size:.45em;color:var(--fg-3);font-weight:500"> мин</span></b><span>на прохождение</span></div>
+      <div class="fact"><b style="font-size:clamp(1.35rem, 2.2vw, 1.9rem);line-height:1.15">Без лимита</b><span>учёт времени прохождения</span></div>
       <div class="fact"><b>${DATA.areas.length}</b><span>тематических направлений</span></div>
       <div class="fact"><b>${DATA.levels.length}</b><span>уровней сложности</span></div>
     </div>
@@ -1362,11 +1352,13 @@ function renderTest() {
   const skippedList = DATA.questions.map((_, k) => k).filter(k => statusOf(k) === 'skipped' && k !== i);
   const enter = i !== lastQ; lastQ = i;
   const ac = (AREA_STYLE[q.area] || AREA_STYLE[1]).c;
+  const elapsed = Math.max(0, Date.now() - S.startedAt);
+  const ringOff = (TIMER_C * (1 - ans / n)).toFixed(2);
   return `<div class="wrap" style="gap:20px">
     <div class="testbar">
       <div class="timer-wrap" id="timer-wrap">
-        <svg class="ring" viewBox="0 0 46 46" aria-hidden="true">${GRAD_DEFS}<circle class="bgc" cx="23" cy="23" r="19"/><circle class="fgc" id="timer-ring" cx="23" cy="23" r="19" stroke-dasharray="${TIMER_C.toFixed(2)}" stroke-dashoffset="0"/></svg>
-        <div><span class="timer" id="timer" role="timer">--:--</span><small>осталось</small></div>
+        <svg class="ring" viewBox="0 0 46 46" aria-hidden="true">${GRAD_DEFS}<circle class="bgc" cx="23" cy="23" r="19"/><circle class="fgc" id="timer-ring" cx="23" cy="23" r="19" stroke-dasharray="${TIMER_C.toFixed(2)}" stroke-dashoffset="${ringOff}"/></svg>
+        <div><span class="timer" id="timer" role="timer" aria-label="Затрачено ${fmtTime(elapsed)}">${fmtTime(elapsed)}</span><small>прошло</small></div>
       </div>
       <div class="progress"><div class="track"><div class="fill" style="width:${(100 * ans / n).toFixed(1)}%"></div></div>
         <small><span>Отвечено <b class="mono">${ans}</b> из ${n}</span><span class="mono">${Math.round(100 * ans / n)}%</span></small></div>
@@ -1563,7 +1555,6 @@ function renderResults() {
   return `<div class="wrap">
     ${topbar()}
     ${postTestNav(R, plan)}
-    ${S.auto ? '<p class="note">Время вышло: тест завершён автоматически. Засчитаны ответы, сохранённые к этому моменту.</p>' : ''}
 
     <section class="score-head panel rise">
       <div class="score-ring">
@@ -1588,7 +1579,7 @@ function renderResults() {
       <div class="stat"><b>${R.correct}</b><span><i class="sw" style="background:var(--good)"></i>верно</span></div>
       <div class="stat"><b>${R.wrong}</b><span><i class="sw" style="background:var(--bad)"></i>неверно</span></div>
       <div class="stat"><b>${R.skipped}</b><span><i class="sw" style="background:var(--fg-3)"></i>пропущено</span></div>
-      <div class="stat"><b class="mono" style="font-size:1.35rem">${fmtDuration(R.elapsed)}</b><span>время прохождения</span></div>
+      <div class="stat"><b class="mono" style="font-size:1.25rem;line-height:1.2">${fmtDuration(R.elapsed)}</b><span>время прохождения</span></div>
     </div>
 
     <section class="charts rise d2">
@@ -1842,7 +1833,7 @@ document.addEventListener('click', e => {
     case 'flag': toggleFlag(); break;
     case 'map': view.mapOpen = !view.mapOpen; render(); break;
     case 'finish-ask': view.modal = 'finish'; renderModal(); break;
-    case 'finish-confirm': finishTest(false); break;
+    case 'finish-confirm': finishTest(); break;
     case 'modal-close': view.modal = null; renderModal(); break;
     case 'filter': view.filter = t.dataset.f; view.focusQ = null; render(); break;
     case 'dl-png': downloadCertificate('png'); break;
@@ -1918,9 +1909,6 @@ fetch('questions.json').then(r => { if (!r.ok) throw new Error(r.status); return
   DATA = d;
   S = load();
   if (S && (S.v !== 1 || S.dataVersion !== DATA.version || !Array.isArray(S.order) || S.order.length !== DATA.questions.length)) clearState();
-  if (S && !S.finishedAt && Date.now() >= S.deadline) {
-    S.finishedAt = S.deadline; S.auto = true; save();
-  }
   if (S && S.finishedAt) view.screen = 'results';
   else if (S) { view.screen = 'test'; startTick(); }
   render();
