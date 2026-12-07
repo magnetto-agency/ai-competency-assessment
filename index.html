@@ -803,11 +803,10 @@ function goTo(i) {
 }
 function toggleOption(d) {
   if (!S || S.finishedAt) return;
-  const i = S.current, q = Q(i);
-  let a = (S.answers[i] || []).slice();
-  if (q.type === 'single') a = a[0] === d ? [] : [d];
-  else a = a.includes(d) ? a.filter(x => x !== d) : a.concat(d).sort();
-  if (a.length) S.answers[i] = a; else delete S.answers[i];
+  const i = S.current;
+  const prev = (S.answers[i] || [])[0];
+  if (prev === d) delete S.answers[i];
+  else S.answers[i] = [d];
   save(); render();
 }
 function toggleFlag() {
@@ -1255,7 +1254,7 @@ function renderHome() {
   const sample = [86, 64, 74, 58, 80, 52];
   const RULES = [
     'Ограничения по времени нет — проходите тест в удобном темпе. Секундомер запускается кнопкой «Начать тест» и показывает затраченное время.',
-    'Вопросы идут от простых к сложным. На одни вопросы один ответ, на другие несколько — формат указан в каждом вопросе.',
+    'Вопросы идут от простых к сложным. В каждом вопросе 4 варианта ответа и ровно один верный.',
     'Вопрос можно пропустить, отметить флагом и вернуться к нему позже. Ответ можно менять до завершения.',
     'Ответы сохраняются локально в браузере: при обновлении страницы вы продолжите с того же места.',
     'Правильные ответы, разбор, план развития и сертификат открываются после завершения теста.'
@@ -1308,7 +1307,7 @@ function renderHome() {
         <div class="ladder" aria-label="Шкала уровней и званий">
           ${LEVELS_TEXT.map(l => `<div style="--w:${l.max}%"><span class="em">${l.emoji}</span><span><b>«${esc(l.title)}»</b><span class="rank-sub">${esc(l.name)}</span></span><span class="mono">${l.min}–${l.max}</span></div>`).join('')}
         </div>
-        <p class="muted" style="font-size:.8rem">За полностью верный ответ — 1 балл. В вопросах с несколькими ответами балл начисляется, только если выбраны все верные варианты и ни одного лишнего. ${CERT_DISCLAIMER}</p>
+        <p class="muted" style="font-size:.8rem">В каждом вопросе ровно один правильный ответ — за верный выбор начисляется 1 балл из 100. ${CERT_DISCLAIMER}</p>
       </div>
     </section>
   </div>`;
@@ -1336,11 +1335,10 @@ function renderTest() {
   const n = DATA.questions.length, i = S.current, q = Q(i);
   const ans = answeredCount();
   const sel = S.answers[i] || [];
-  const multi = q.type !== 'single';
   const opts = S.order[i].map((orig, d) => {
     const on = sel.includes(d);
-    return `<button class="opt ${multi ? 'multi' : 'single'}" role="${multi ? 'checkbox' : 'radio'}" aria-checked="${on}" data-act="opt" data-d="${d}">
-      <span class="key" aria-hidden="true">${on && multi ? '✓' : LETTERS[d]}</span><span>${esc(q.options[orig])}</span></button>`;
+    return `<button class="opt single" role="radio" aria-checked="${on}" data-act="opt" data-d="${d}">
+      <span class="key" aria-hidden="true">${LETTERS[d]}</span><span>${esc(q.options[orig])}</span></button>`;
   }).join('');
   const cells = DATA.questions.map((_, k) => {
     const st = statusOf(k);
@@ -1378,8 +1376,8 @@ function renderTest() {
           </div>
         </div>
         <p class="qtext" id="qt" tabindex="-1">${esc(stripFmt(q.question))}</p>
-        <p class="qhint">${multi ? 'Выберите все верные ответы' : 'Выберите один ответ'}</p>
-        <div class="opts" role="${multi ? 'group' : 'radiogroup'}" aria-labelledby="qt">${opts}</div>
+        <p class="qhint">Выберите один ответ</p>
+        <div class="opts" role="radiogroup" aria-labelledby="qt">${opts}</div>
         <div class="qnav">
           <div class="group">
             <button class="btn" data-act="prev" ${i === 0 ? 'disabled' : ''}>←<span class="hide-sm"> Назад</span></button>
@@ -1689,7 +1687,7 @@ function renderReview() {
         <span class="chip accent mono">№${q.n}</span>${status}
         <span class="chip">${esc(areaName(q.area))}</span>
         <span class="chip">${esc(levelName(q.level))}</span>
-        <span class="chip">${q.type === 'single' ? 'один ответ' : 'несколько ответов'}</span>
+        <span class="chip">один ответ</span>
       </div>
       <p class="rv-q">${esc(stripFmt(q.question))}</p>
       <ul class="rv-opts">${rows}</ul>
